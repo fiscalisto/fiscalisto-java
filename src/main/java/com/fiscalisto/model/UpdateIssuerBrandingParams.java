@@ -27,7 +27,7 @@ public class UpdateIssuerBrandingParams {
     private String pdfStyle;
 
     /**
-     * Color del PDF, como #2563EB. null: el de Fiscalisto (#5B48EE).
+     * Color del PDF, como #2563EB. null: el de Fiscalisto (#0B7C77).
      */
     @JsonProperty("pdf_color")
     private String pdfColor;
@@ -59,7 +59,7 @@ public class UpdateIssuerBrandingParams {
     }
 
     /**
-     * Color del PDF, como #2563EB. null: el de Fiscalisto (#5B48EE).
+     * Color del PDF, como #2563EB. null: el de Fiscalisto (#0B7C77).
      */
     public String getPdfColor() {
         return pdfColor;

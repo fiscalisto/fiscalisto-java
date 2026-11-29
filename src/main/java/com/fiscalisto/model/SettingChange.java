@@ -39,10 +39,10 @@ public class SettingChange {
     private Boolean livemode;
 
     /**
-     * El ajuste que cambió, por su id (cobranza.dias-credito, horarios.vigencia-cotizaciones…).
+     * El ajuste que cambió, por su id (cobranza.dias-credito, horarios.vigencia-cotizaciones…; el de una factura recurrente, recurring_invoice.rin_….mode).
      */
     @JsonProperty("setting")
-    private String setting;
+    private StringOr<RecurringInvoice> setting;
 
     /**
      * Nombre.
@@ -154,15 +154,26 @@ public class SettingChange {
     }
 
     /**
-     * El ajuste que cambió, por su id (cobranza.dias-credito, horarios.vigencia-cotizaciones…).
+     * El ajuste que cambió, por su id (cobranza.dias-credito, horarios.vigencia-cotizaciones…; el de una factura recurrente, recurring_invoice.rin_….mode).
      */
-    public String getSetting() {
+    public StringOr<RecurringInvoice> getSetting() {
         return setting;
     }
 
-    public SettingChange setSetting(String setting) {
+    public SettingChange setSetting(StringOr<RecurringInvoice> setting) {
         this.setting = setting;
         return this;
+    }
+
+    /** Solo el id. */
+    @JsonIgnore
+    public SettingChange setSetting(String id) {
+        return setSetting(StringOr.<RecurringInvoice>id(id));
+    }
+
+    @JsonIgnore
+    public SettingChange setSetting(RecurringInvoice setting) {
+        return setSetting(StringOr.of(setting));
     }
 
     /**

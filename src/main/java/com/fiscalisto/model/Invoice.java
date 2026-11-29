@@ -119,7 +119,7 @@ public class Invoice {
     private String paymentMethod;
 
     /**
-     * Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date usa los días de crédito del cliente).
+     * Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date).
      */
     @JsonProperty("payment_terms")
     private String paymentTerms;
@@ -199,7 +199,7 @@ public class Invoice {
     private String paidOn;
 
     /**
-     * Mientras falta cobrarla (unpaid o partial): el día en que vence (AAAA-MM-DD), su fecha más los días de crédito de la ficha del cliente (o de su grupo de clientes) o, sin ellos, los de la empresa (30 si no los cambió); una PUE con paid_later, el último día de su mes. Son los días que usan Cuentas por cobrar y los recordatorios de cobranza. null si ya se pagó o no aplica.
+     * Mientras falta cobrarla (unpaid o partial): el día en que vence (AAAA-MM-DD): el que se le dio al crearla (due_date, solo PPD) o su fecha más los días de crédito de la ficha del cliente (o de su grupo de clientes) o, sin ellos, los de la empresa (30 si no los cambió); una PUE con paid_later, el último día de su mes. Son los días que usan Cuentas por cobrar y los recordatorios de cobranza. En un borrador, el due_date que se le dio, o null. null si ya se pagó o no aplica.
      */
     @JsonProperty("due_date")
     private String dueDate;
@@ -514,7 +514,7 @@ public class Invoice {
     }
 
     /**
-     * Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date usa los días de crédito del cliente).
+     * Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date).
      */
     public String getPaymentTerms() {
         return paymentTerms;
@@ -702,7 +702,7 @@ public class Invoice {
     }
 
     /**
-     * Mientras falta cobrarla (unpaid o partial): el día en que vence (AAAA-MM-DD), su fecha más los días de crédito de la ficha del cliente (o de su grupo de clientes) o, sin ellos, los de la empresa (30 si no los cambió); una PUE con paid_later, el último día de su mes. Son los días que usan Cuentas por cobrar y los recordatorios de cobranza. null si ya se pagó o no aplica.
+     * Mientras falta cobrarla (unpaid o partial): el día en que vence (AAAA-MM-DD): el que se le dio al crearla (due_date, solo PPD) o su fecha más los días de crédito de la ficha del cliente (o de su grupo de clientes) o, sin ellos, los de la empresa (30 si no los cambió); una PUE con paid_later, el último día de su mes. Son los días que usan Cuentas por cobrar y los recordatorios de cobranza. En un borrador, el due_date que se le dio, o null. null si ya se pagó o no aplica.
      */
     public String getDueDate() {
         return dueDate;

@@ -77,6 +77,48 @@ public class UpdateInvoiceParams {
     private String cartaPorteExemption;
 
     /**
+     * Complemento Notarios Públicos 1.0 (enajenación o adquisición de bienes inmuebles).
+     */
+    @JsonProperty("notarios")
+    private UpdateInvoiceParamsNotarios notarios;
+
+    /**
+     * Complemento Aerolíneas 1.0 (TUA y otros cargos de transporte aéreo).
+     */
+    @JsonProperty("aerolineas")
+    private UpdateInvoiceParamsAerolineas aerolineas;
+
+    /**
+     * Complemento Compra-Venta de Divisas 1.0 (centros cambiarios y casas de cambio).
+     */
+    @JsonProperty("divisas")
+    private UpdateInvoiceParamsDivisas divisas;
+
+    /**
+     * Complemento Detallista 1.3.1 (sector retail, esquema AMC 8.1).
+     */
+    @JsonProperty("detallista")
+    private UpdateInvoiceParamsDetallista detallista;
+
+    /**
+     * Complemento Obras de Arte y Antigüedades 1.0.
+     */
+    @JsonProperty("obras_arte")
+    private UpdateInvoiceParamsObrasArte obrasArte;
+
+    /**
+     * Complemento Pago en Especie 1.0 (donación de obras de artistas plásticos).
+     */
+    @JsonProperty("pago_en_especie")
+    private UpdateInvoiceParamsPagoEnEspecie pagoEnEspecie;
+
+    /**
+     * Complemento Servicios Parciales de Construcción 1.0 (inmuebles destinados a casa habitación).
+     */
+    @JsonProperty("servicio_parcial")
+    private UpdateInvoiceParamsServicioParcial servicioParcial;
+
+    /**
      * Complemento INE (procesos electorales).
      */
     @JsonProperty("ine")
@@ -147,6 +189,12 @@ public class UpdateInvoiceParams {
     private Boolean paidLater;
 
     /**
+     * Solo con PPD: el día en que vence esta factura (AAAA-MM-DD), no antes de su fecha, en lugar de su fecha más los días de crédito del cliente. Es solo de esta factura: no cambia los días de crédito del cliente. Sin él, vence según esos días.
+     */
+    @JsonProperty("due_date")
+    private String dueDate;
+
+    /**
      * Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN.
      */
     @JsonProperty("currency")
@@ -165,7 +213,7 @@ public class UpdateInvoiceParams {
     private String notes;
 
     /**
-     * Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date usa los días de crédito del cliente).
+     * Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date).
      */
     @JsonProperty("payment_terms")
     private String paymentTerms;
@@ -233,7 +281,7 @@ public class UpdateInvoiceParams {
     private Map<String, String> metadata;
 
     /**
-     * Solo en POST /v1/invoices. true: la guarda como borrador (status draft) sin timbrar ni usar timbres, con las mismas revisiones que al timbrar (un error responde invoice_invalid; los avisos vienen en warnings). Se cambia con POST /v1/invoices/{id}, se timbra con POST /v1/invoices/{id}/stamp y se borra con DELETE /v1/invoices/{id}; también aparece en Por facturar de Fiscalisto. Idempotency-Key es opcional: con ella, repetir la solicitud devuelve el mismo borrador. En las demás rutas que reciben una factura no cambia nada.
+     * Solo en POST /v1/invoices. true: la guarda como borrador (status draft) sin timbrar ni usar timbres, con las mismas revisiones que al timbrar (un error responde invoice_invalid; los avisos vienen en warnings). Se cambia con POST /v1/invoices/{id}, se timbra con POST /v1/invoices/{id}/stamp y se borra con DELETE /v1/invoices/{id}; también aparece en Pendientes de Fiscalisto. Idempotency-Key es opcional: con ella, repetir la solicitud devuelve el mismo borrador. En las demás rutas que reciben una factura no cambia nada.
      */
     @JsonProperty("draft")
     private Boolean draft;
@@ -364,6 +412,90 @@ public class UpdateInvoiceParams {
 
     public UpdateInvoiceParams setCartaPorteExemption(String cartaPorteExemption) {
         this.cartaPorteExemption = cartaPorteExemption;
+        return this;
+    }
+
+    /**
+     * Complemento Notarios Públicos 1.0 (enajenación o adquisición de bienes inmuebles).
+     */
+    public UpdateInvoiceParamsNotarios getNotarios() {
+        return notarios;
+    }
+
+    public UpdateInvoiceParams setNotarios(UpdateInvoiceParamsNotarios notarios) {
+        this.notarios = notarios;
+        return this;
+    }
+
+    /**
+     * Complemento Aerolíneas 1.0 (TUA y otros cargos de transporte aéreo).
+     */
+    public UpdateInvoiceParamsAerolineas getAerolineas() {
+        return aerolineas;
+    }
+
+    public UpdateInvoiceParams setAerolineas(UpdateInvoiceParamsAerolineas aerolineas) {
+        this.aerolineas = aerolineas;
+        return this;
+    }
+
+    /**
+     * Complemento Compra-Venta de Divisas 1.0 (centros cambiarios y casas de cambio).
+     */
+    public UpdateInvoiceParamsDivisas getDivisas() {
+        return divisas;
+    }
+
+    public UpdateInvoiceParams setDivisas(UpdateInvoiceParamsDivisas divisas) {
+        this.divisas = divisas;
+        return this;
+    }
+
+    /**
+     * Complemento Detallista 1.3.1 (sector retail, esquema AMC 8.1).
+     */
+    public UpdateInvoiceParamsDetallista getDetallista() {
+        return detallista;
+    }
+
+    public UpdateInvoiceParams setDetallista(UpdateInvoiceParamsDetallista detallista) {
+        this.detallista = detallista;
+        return this;
+    }
+
+    /**
+     * Complemento Obras de Arte y Antigüedades 1.0.
+     */
+    public UpdateInvoiceParamsObrasArte getObrasArte() {
+        return obrasArte;
+    }
+
+    public UpdateInvoiceParams setObrasArte(UpdateInvoiceParamsObrasArte obrasArte) {
+        this.obrasArte = obrasArte;
+        return this;
+    }
+
+    /**
+     * Complemento Pago en Especie 1.0 (donación de obras de artistas plásticos).
+     */
+    public UpdateInvoiceParamsPagoEnEspecie getPagoEnEspecie() {
+        return pagoEnEspecie;
+    }
+
+    public UpdateInvoiceParams setPagoEnEspecie(UpdateInvoiceParamsPagoEnEspecie pagoEnEspecie) {
+        this.pagoEnEspecie = pagoEnEspecie;
+        return this;
+    }
+
+    /**
+     * Complemento Servicios Parciales de Construcción 1.0 (inmuebles destinados a casa habitación).
+     */
+    public UpdateInvoiceParamsServicioParcial getServicioParcial() {
+        return servicioParcial;
+    }
+
+    public UpdateInvoiceParams setServicioParcial(UpdateInvoiceParamsServicioParcial servicioParcial) {
+        this.servicioParcial = servicioParcial;
         return this;
     }
 
@@ -504,6 +636,18 @@ public class UpdateInvoiceParams {
     }
 
     /**
+     * Solo con PPD: el día en que vence esta factura (AAAA-MM-DD), no antes de su fecha, en lugar de su fecha más los días de crédito del cliente. Es solo de esta factura: no cambia los días de crédito del cliente. Sin él, vence según esos días.
+     */
+    public String getDueDate() {
+        return dueDate;
+    }
+
+    public UpdateInvoiceParams setDueDate(String dueDate) {
+        this.dueDate = dueDate;
+        return this;
+    }
+
+    /**
      * Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN.
      */
     public String getCurrency() {
@@ -540,7 +684,7 @@ public class UpdateInvoiceParams {
     }
 
     /**
-     * Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date usa los días de crédito del cliente).
+     * Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date).
      */
     public String getPaymentTerms() {
         return paymentTerms;
@@ -684,7 +828,7 @@ public class UpdateInvoiceParams {
     }
 
     /**
-     * Solo en POST /v1/invoices. true: la guarda como borrador (status draft) sin timbrar ni usar timbres, con las mismas revisiones que al timbrar (un error responde invoice_invalid; los avisos vienen en warnings). Se cambia con POST /v1/invoices/{id}, se timbra con POST /v1/invoices/{id}/stamp y se borra con DELETE /v1/invoices/{id}; también aparece en Por facturar de Fiscalisto. Idempotency-Key es opcional: con ella, repetir la solicitud devuelve el mismo borrador. En las demás rutas que reciben una factura no cambia nada.
+     * Solo en POST /v1/invoices. true: la guarda como borrador (status draft) sin timbrar ni usar timbres, con las mismas revisiones que al timbrar (un error responde invoice_invalid; los avisos vienen en warnings). Se cambia con POST /v1/invoices/{id}, se timbra con POST /v1/invoices/{id}/stamp y se borra con DELETE /v1/invoices/{id}; también aparece en Pendientes de Fiscalisto. Idempotency-Key es opcional: con ella, repetir la solicitud devuelve el mismo borrador. En las demás rutas que reciben una factura no cambia nada.
      */
     public Boolean getDraft() {
         return draft;

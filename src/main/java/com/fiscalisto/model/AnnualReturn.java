@@ -95,6 +95,12 @@ public class AnnualReturn {
     private AnnualReturnLimit78b limit78b;
 
     /**
+     * El límite de intereses del artículo 28, fracción XXXII, estimado con sus libros; null si sus intereses a cargo no pasan de $20 millones.
+     */
+    @JsonProperty("interest_limit")
+    private AnnualReturnInterestLimit interestLimit;
+
+    /**
      * La PTU pagada en el ejercicio (artículo 9).
      */
     @JsonProperty("ptu_paid")
@@ -385,6 +391,18 @@ public class AnnualReturn {
 
     public AnnualReturn setLimit78b(AnnualReturnLimit78b limit78b) {
         this.limit78b = limit78b;
+        return this;
+    }
+
+    /**
+     * El límite de intereses del artículo 28, fracción XXXII, estimado con sus libros; null si sus intereses a cargo no pasan de $20 millones.
+     */
+    public AnnualReturnInterestLimit getInterestLimit() {
+        return interestLimit;
+    }
+
+    public AnnualReturn setInterestLimit(AnnualReturnInterestLimit interestLimit) {
+        this.interestLimit = interestLimit;
         return this;
     }
 

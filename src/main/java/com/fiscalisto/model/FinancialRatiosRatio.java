@@ -30,7 +30,7 @@ public class FinancialRatiosRatio {
     private String name;
 
     /**
-     * Su valor (null cuando no hay con qué dividir).
+     * Su valor (null si el denominador es cero, o si la razón necesita activo o capital positivo y no lo hay).
      */
     @JsonProperty("value")
     private BigDecimal value;
@@ -76,7 +76,7 @@ public class FinancialRatiosRatio {
     }
 
     /**
-     * Su valor (null cuando no hay con qué dividir).
+     * Su valor (null si el denominador es cero, o si la razón necesita activo o capital positivo y no lo hay).
      */
     public BigDecimal getValue() {
         return value;

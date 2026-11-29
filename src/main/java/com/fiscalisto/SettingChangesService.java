@@ -18,7 +18,7 @@ public final class SettingChangesService {
     /**
      * Listar los cambios a los ajustes
      * <p>
-     * Como Ajustes › Cambios en la app: cada ajuste de la empresa que alguien cambió (por ahora la cobranza automática y los horarios), de qué a qué, quién, por dónde y cuándo, del más reciente al más antiguo. Valen para toda la empresa: cualquiera de sus emisores lee los mismos.
+     * Como Ajustes › Cambios en la app: cada ajuste de la empresa que alguien cambió (la cobranza automática, los horarios, cuándo se piden aprobaciones, los pasos de aprobación de cada flujo, el flujo de compras y cada factura recurrente), de qué a qué, quién, por dónde y cuándo, del más reciente al más antiguo. Valen para toda la empresa: cualquiera de sus emisores lee los mismos.
      * <p>
      * GET /v1/setting_changes
      * <p>

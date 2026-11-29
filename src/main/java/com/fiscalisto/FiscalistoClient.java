@@ -108,6 +108,7 @@ public final class FiscalistoClient {
     private final SatDeclarationsService satDeclarations;
     private final SatRefreshesService satRefreshes;
     private final TicketsService tickets;
+    private final PosService pos;
     private final AccountingService accounting;
     private final ManualEntriesService manualEntries;
     private final AutomaticEntriesService automaticEntries;
@@ -253,6 +254,7 @@ public final class FiscalistoClient {
         this.satDeclarations = new SatDeclarationsService(api);
         this.satRefreshes = new SatRefreshesService(api);
         this.tickets = new TicketsService(api);
+        this.pos = new PosService(api);
         this.accounting = new AccountingService(api);
         this.manualEntries = new ManualEntriesService(api);
         this.automaticEntries = new AutomaticEntriesService(api);
@@ -781,6 +783,11 @@ public final class FiscalistoClient {
     /** Autofactura. */
     public TicketsService tickets() {
         return tickets;
+    }
+
+    /** Punto de venta. */
+    public PosService pos() {
+        return pos;
     }
 
     /** Contabilidad. */

@@ -93,9 +93,9 @@ public class RecurringInvoice {
     private Boolean sendEmail;
 
     /**
-     * Si quedaron periodos sin timbrar: all los timbra todos, latest solo el más reciente.
+     * Si quedaron periodos sin timbrar: all los timbra todos, latest solo el más reciente, review deja los atrasados en Por revisar y timbra solo el más reciente.
      * <p>
-     * Valores: all, latest.
+     * Valores: all, latest, review.
      */
     @JsonProperty("catch_up")
     private String catchUp;
@@ -305,9 +305,9 @@ public class RecurringInvoice {
     }
 
     /**
-     * Si quedaron periodos sin timbrar: all los timbra todos, latest solo el más reciente.
+     * Si quedaron periodos sin timbrar: all los timbra todos, latest solo el más reciente, review deja los atrasados en Por revisar y timbra solo el más reciente.
      * <p>
-     * Valores: all, latest.
+     * Valores: all, latest, review.
      */
     public String getCatchUp() {
         return catchUp;

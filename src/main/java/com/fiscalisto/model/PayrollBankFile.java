@@ -36,7 +36,7 @@ public class PayrollBankFile {
     private StringOr<Issuer> issuer;
 
     /**
-     * El formato del banco: bbva, banamex, banorte, santander o spei (CSV).
+     * El formato del banco: bbva, banamex, banorte, santander, hsbc, scotiabank, inbursa, banbajio, afirme o spei (CSV).
      * <p>
      * Valores: bbva, banamex, banorte, santander, spei.
      */
@@ -153,7 +153,7 @@ public class PayrollBankFile {
     }
 
     /**
-     * El formato del banco: bbva, banamex, banorte, santander o spei (CSV).
+     * El formato del banco: bbva, banamex, banorte, santander, hsbc, scotiabank, inbursa, banbajio, afirme o spei (CSV).
      * <p>
      * Valores: bbva, banamex, banorte, santander, spei.
      */

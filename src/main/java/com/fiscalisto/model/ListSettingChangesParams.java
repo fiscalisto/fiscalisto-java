@@ -32,7 +32,7 @@ public class ListSettingChangesParams {
     private String issuer;
 
     /**
-     * Solo los de este ajuste, por ejemplo cobranza.dias-credito.
+     * Solo los de este ajuste, por ejemplo cobranza.dias-credito; recurring_invoice.rin_… para todos los de una factura recurrente, o recurring_invoice.rin_….mode para uno.
      */
     @JsonProperty("setting")
     private String setting;
@@ -79,7 +79,7 @@ public class ListSettingChangesParams {
     }
 
     /**
-     * Solo los de este ajuste, por ejemplo cobranza.dias-credito.
+     * Solo los de este ajuste, por ejemplo cobranza.dias-credito; recurring_invoice.rin_… para todos los de una factura recurrente, o recurring_invoice.rin_….mode para uno.
      */
     public String getSetting() {
         return setting;

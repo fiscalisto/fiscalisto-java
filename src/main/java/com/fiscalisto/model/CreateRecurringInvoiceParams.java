@@ -51,9 +51,9 @@ public class CreateRecurringInvoiceParams {
     private Boolean sendEmail;
 
     /**
-     * Si quedaron periodos sin timbrar (sin timbres, en pausa con su fecha pasada): all los timbra todos, cada uno con su mes; latest solo el más reciente. Por omisión all.
+     * Si quedaron periodos sin timbrar (sin timbres, el plan vencido): all los timbra todos, cada uno con su mes; latest solo el más reciente; review deja los atrasados como borrador en Recurrentes › Por revisar y timbra solo el más reciente. Pausarla no los acumula. Por omisión all.
      * <p>
-     * Valores: all, latest.
+     * Valores: all, latest, review.
      */
     @JsonProperty("catch_up")
     private String catchUp;
@@ -131,9 +131,9 @@ public class CreateRecurringInvoiceParams {
     }
 
     /**
-     * Si quedaron periodos sin timbrar (sin timbres, en pausa con su fecha pasada): all los timbra todos, cada uno con su mes; latest solo el más reciente. Por omisión all.
+     * Si quedaron periodos sin timbrar (sin timbres, el plan vencido): all los timbra todos, cada uno con su mes; latest solo el más reciente; review deja los atrasados como borrador en Recurrentes › Por revisar y timbra solo el más reciente. Pausarla no los acumula. Por omisión all.
      * <p>
-     * Valores: all, latest.
+     * Valores: all, latest, review.
      */
     public String getCatchUp() {
         return catchUp;

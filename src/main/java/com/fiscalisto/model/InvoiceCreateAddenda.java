@@ -17,7 +17,7 @@ public class InvoiceCreateAddenda {
     /**
      * type.
      * <p>
-     * Valores: walmart, soriana, liverpool, homedepot, chedraui, generic.
+     * Valores: walmart, soriana, liverpool, homedepot, chedraui, femsa, coppel, autozone, bimbo, mabe, pemex, cfe, generic.
      * <p>
      * Obligatorio.
      */
@@ -41,7 +41,7 @@ public class InvoiceCreateAddenda {
     /**
      * type.
      * <p>
-     * Valores: walmart, soriana, liverpool, homedepot, chedraui, generic.
+     * Valores: walmart, soriana, liverpool, homedepot, chedraui, femsa, coppel, autozone, bimbo, mabe, pemex, cfe, generic.
      * <p>
      * Obligatorio.
      */

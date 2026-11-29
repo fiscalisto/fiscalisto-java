@@ -28,9 +28,9 @@ public class CreatePayrollBankFileParams {
     private String paymentDate;
 
     /**
-     * El formato del banco: bbva (Net Cash), banamex (BancaNet, layout D), banorte (Banorte en su Empresa), santander (Enlace, solo cuentas Santander) o spei (CSV para cualquier banco). Por omisión, el del banco de account.
+     * El formato del banco: bbva (Net Cash), banamex (BancaNet, layout D), banorte (Banorte en su Empresa), santander (Enlace, solo cuentas Santander), hsbc (HSBCnet), scotiabank (ScotiaWeb), inbursa (Inbursa en la Red), banbajio (BajíoNet), afirme (AfirmeNet) o spei (CSV para cualquier banco). Por omisión, el del banco de account.
      * <p>
-     * Valores: bbva, banamex, banorte, santander, spei.
+     * Valores: bbva, banamex, banorte, santander, hsbc, scotiabank, inbursa, banbajio, afirme, spei.
      */
     @JsonProperty("layout")
     private String layout;
@@ -86,9 +86,9 @@ public class CreatePayrollBankFileParams {
     }
 
     /**
-     * El formato del banco: bbva (Net Cash), banamex (BancaNet, layout D), banorte (Banorte en su Empresa), santander (Enlace, solo cuentas Santander) o spei (CSV para cualquier banco). Por omisión, el del banco de account.
+     * El formato del banco: bbva (Net Cash), banamex (BancaNet, layout D), banorte (Banorte en su Empresa), santander (Enlace, solo cuentas Santander), hsbc (HSBCnet), scotiabank (ScotiaWeb), inbursa (Inbursa en la Red), banbajio (BajíoNet), afirme (AfirmeNet) o spei (CSV para cualquier banco). Por omisión, el del banco de account.
      * <p>
-     * Valores: bbva, banamex, banorte, santander, spei.
+     * Valores: bbva, banamex, banorte, santander, hsbc, scotiabank, inbursa, banbajio, afirme, spei.
      */
     public String getLayout() {
         return layout;
