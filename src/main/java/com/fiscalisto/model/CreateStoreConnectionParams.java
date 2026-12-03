@@ -96,6 +96,8 @@ public class CreateStoreConnectionParams {
 
     /**
      * Cómo se vuelve ticket cada pedido.
+     * <p>
+     * Obligatorio.
      */
     @JsonProperty("settings")
     private CreateStoreConnectionParamsSettings settings;
@@ -262,6 +264,8 @@ public class CreateStoreConnectionParams {
 
     /**
      * Cómo se vuelve ticket cada pedido.
+     * <p>
+     * Obligatorio.
      */
     public CreateStoreConnectionParamsSettings getSettings() {
         return settings;

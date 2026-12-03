@@ -16,6 +16,8 @@ import java.util.Map;
 public class CreateStoreConnectionParamsSettings {
     /**
      * c_ClaveProdServ de lo que vende (8 dígitos).
+     * <p>
+     * Obligatorio.
      */
     @JsonProperty("product_key")
     private String productKey;
@@ -72,6 +74,8 @@ public class CreateStoreConnectionParamsSettings {
 
     /**
      * c_ClaveProdServ de lo que vende (8 dígitos).
+     * <p>
+     * Obligatorio.
      */
     public String getProductKey() {
         return productKey;

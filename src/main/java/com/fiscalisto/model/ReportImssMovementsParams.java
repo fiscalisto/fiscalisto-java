@@ -21,7 +21,7 @@ public class ReportImssMovementsParams {
     private String issuer;
 
     /**
-     * Los movimientos (imv_…) que el IMSS ya recibió, hasta 1,000.
+     * Los movimientos (imv_…) que el IMSS ya recibió, hasta 1,000. Mande movements, rejected o ambos.
      */
     @JsonProperty("movements")
     private List<String> movements;
@@ -51,7 +51,7 @@ public class ReportImssMovementsParams {
     }
 
     /**
-     * Los movimientos (imv_…) que el IMSS ya recibió, hasta 1,000.
+     * Los movimientos (imv_…) que el IMSS ya recibió, hasta 1,000. Mande movements, rejected o ambos.
      */
     public List<String> getMovements() {
         return movements;

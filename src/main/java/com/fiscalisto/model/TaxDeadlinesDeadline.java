@@ -38,7 +38,7 @@ public class TaxDeadlinesDeadline {
     private String title;
 
     /**
-     * Su fecha límite.
+     * Su fecha límite. Un pago que cae en viernes o día inhábil pasa al siguiente día hábil (CFF 12).
      */
     @JsonProperty("due_on")
     private String dueOn;
@@ -148,7 +148,7 @@ public class TaxDeadlinesDeadline {
     }
 
     /**
-     * Su fecha límite.
+     * Su fecha límite. Un pago que cae en viernes o día inhábil pasa al siguiente día hábil (CFF 12).
      */
     public String getDueOn() {
         return dueOn;
