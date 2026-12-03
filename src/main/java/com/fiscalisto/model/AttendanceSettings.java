@@ -206,7 +206,7 @@ public class AttendanceSettings {
     private Long pairHours;
 
     /**
-     * Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). false: solo un aviso (guardia_excess_minutes); true: horas extra dobles y triples.
+     * Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). true (por omisión): horas extra dobles y triples; false: solo un aviso (guardia_excess_minutes).
      */
     @JsonProperty("guardia_overtime")
     private Boolean guardiaOvertime;
@@ -647,7 +647,7 @@ public class AttendanceSettings {
     }
 
     /**
-     * Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). false: solo un aviso (guardia_excess_minutes); true: horas extra dobles y triples.
+     * Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). true (por omisión): horas extra dobles y triples; false: solo un aviso (guardia_excess_minutes).
      */
     public Boolean getGuardiaOvertime() {
         return guardiaOvertime;

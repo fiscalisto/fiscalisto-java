@@ -193,13 +193,13 @@ public class UpdateAttendanceSettingsParams {
     private Long pairHours;
 
     /**
-     * Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). false (por omisión): las horas de guardia cuentan en la semana y lo que pase de la jornada semanal sale como aviso (guardia_excess_minutes), sin pagarse como horas extra; true: se pagan como horas extra (dobles y luego triples, con los mismos topes). La ley no lo resuelve: consúltelo con su abogado laboral.
+     * Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). Las horas de guardia cuentan en la semana. true (por omisión): lo que pase de la jornada semanal se paga como horas extra (dobles y luego triples, con los mismos topes); los tribunales lo tratan como tiempo extra aunque el empleado haya aceptado la guardia. false: solo un aviso (guardia_excess_minutes).
      */
     @JsonProperty("guardia_overtime")
     private Boolean guardiaOvertime;
 
     /**
-     * true: cada empleado puede pedir desde su enlace una corrección (una marca que olvidó o que hizo mal), con su motivo; se aprueba o se rechaza con /v1/attendance/requests. Por omisión true en empresas nuevas (al agregar su primer lugar) y false en las que ya usaban Asistencia.
+     * true: cada empleado puede pedir desde su enlace una corrección (una marca que olvidó o que hizo mal), con su motivo; se aprueba o se rechaza con /v1/attendance/requests. Por omisión true.
      */
     @JsonProperty("correction_requests")
     private Boolean correctionRequests;
@@ -599,7 +599,7 @@ public class UpdateAttendanceSettingsParams {
     }
 
     /**
-     * Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). false (por omisión): las horas de guardia cuentan en la semana y lo que pase de la jornada semanal sale como aviso (guardia_excess_minutes), sin pagarse como horas extra; true: se pagan como horas extra (dobles y luego triples, con los mismos topes). La ley no lo resuelve: consúltelo con su abogado laboral.
+     * Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). Las horas de guardia cuentan en la semana. true (por omisión): lo que pase de la jornada semanal se paga como horas extra (dobles y luego triples, con los mismos topes); los tribunales lo tratan como tiempo extra aunque el empleado haya aceptado la guardia. false: solo un aviso (guardia_excess_minutes).
      */
     public Boolean getGuardiaOvertime() {
         return guardiaOvertime;
@@ -611,7 +611,7 @@ public class UpdateAttendanceSettingsParams {
     }
 
     /**
-     * true: cada empleado puede pedir desde su enlace una corrección (una marca que olvidó o que hizo mal), con su motivo; se aprueba o se rechaza con /v1/attendance/requests. Por omisión true en empresas nuevas (al agregar su primer lugar) y false en las que ya usaban Asistencia.
+     * true: cada empleado puede pedir desde su enlace una corrección (una marca que olvidó o que hizo mal), con su motivo; se aprueba o se rechaza con /v1/attendance/requests. Por omisión true.
      */
     public Boolean getCorrectionRequests() {
         return correctionRequests;
