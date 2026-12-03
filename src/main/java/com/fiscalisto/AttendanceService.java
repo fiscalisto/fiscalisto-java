@@ -2,13 +2,19 @@
 
 package com.fiscalisto;
 
+import com.fiscalisto.model.ApproveAttendanceKioskParams;
 import com.fiscalisto.model.ApproveAttendanceOvertimeParams;
 import com.fiscalisto.model.AttendanceCalendar;
 import com.fiscalisto.model.AttendanceCalendarChange;
+import com.fiscalisto.model.AttendanceChange;
+import com.fiscalisto.model.AttendanceKiosk;
+import com.fiscalisto.model.AttendanceKioskList;
 import com.fiscalisto.model.AttendanceMark;
 import com.fiscalisto.model.AttendanceOvertime;
 import com.fiscalisto.model.AttendancePerson;
+import com.fiscalisto.model.AttendanceRefusal;
 import com.fiscalisto.model.AttendanceReport;
+import com.fiscalisto.model.AttendanceRequest;
 import com.fiscalisto.model.AttendanceRotation;
 import com.fiscalisto.model.AttendanceSettings;
 import com.fiscalisto.model.AttendanceShift;
@@ -21,10 +27,16 @@ import com.fiscalisto.model.CreateAttendanceSiteParams;
 import com.fiscalisto.model.GetAttendanceCalendarParams;
 import com.fiscalisto.model.GetAttendanceParams;
 import com.fiscalisto.model.GetAttendanceSettingsParams;
+import com.fiscalisto.model.ListAttendanceAuditParams;
+import com.fiscalisto.model.ListAttendanceKiosksParams;
+import com.fiscalisto.model.ListAttendanceRefusalsParams;
+import com.fiscalisto.model.ListAttendanceRequestsParams;
 import com.fiscalisto.model.ListAttendanceRotationsParams;
 import com.fiscalisto.model.ListAttendanceShiftsParams;
 import com.fiscalisto.model.ListAttendanceSitesParams;
+import com.fiscalisto.model.ResolveAttendanceRequestParams;
 import com.fiscalisto.model.SetAttendanceCalendarParams;
+import com.fiscalisto.model.UpdateAttendanceKioskParams;
 import com.fiscalisto.model.UpdateAttendancePersonParams;
 import com.fiscalisto.model.UpdateAttendanceRotationParams;
 import com.fiscalisto.model.UpdateAttendanceSettingsParams;
@@ -45,7 +57,7 @@ public final class AttendanceService {
     /**
      * Ver la asistencia de un periodo
      * <p>
-     * El registro de jornada del emisor (LFT art. 132) del periodo, por empleado: minutos trabajados contra su horario, faltas, retardos, días sin salida, marcas con notas y horas extra dobles y triples por semana. Con employee, también cada día y cada marca (con sus correcciones). Hasta 92 días a la vez.
+     * El registro de jornada del emisor (LFT art. 132) del periodo, por empleado: minutos trabajados contra su horario, faltas, retardos, días sin salida, marcas con notas y horas extra dobles y triples por semana. Con employee, también cada día y cada marca (con sus correcciones). Hasta 366 días (un año) a la vez.
      * <p>
      * GET /v1/attendance
      * <p>
@@ -257,7 +269,7 @@ public final class AttendanceService {
     /**
      * Ver las reglas de asistencia
      * <p>
-     * Como Asistencia › Horario y reglas: la tolerancia, la jornada de la empresa, cómo llegan las horas extra a la nómina, los días festivos propios y cuánto se aceptan las marcas sin conexión.
+     * Como Asistencia › Horario y reglas y Reloj checador: la tolerancia, la jornada de la empresa, cómo llegan las horas extra a la nómina, los días festivos propios, cuánto se aceptan las marcas sin conexión, cómo se checa (formas, ubicación, foto), si solo funcionan checadores aprobados y la apariencia del checador.
      * <p>
      * GET /v1/attendance/settings
      * <p>
@@ -278,7 +290,7 @@ public final class AttendanceService {
     /**
      * Cambiar las reglas de asistencia
      * <p>
-     * Cambia solo lo que manda. Son de toda la empresa: una llave limitada a algunos emisores no las cambia (issuer_not_allowed). Un horario que la ley no permite: 400 attendance_invalid.
+     * Cambia solo lo que manda. Son de toda la empresa: una llave limitada a algunos emisores no las cambia (issuer_not_allowed). Un horario que la ley no permite, o pedir foto sin aceptar antes el aviso de privacidad (photo_privacy_ack): 400 attendance_invalid.
      * <p>
      * POST /v1/attendance/settings
      * <p>
@@ -337,7 +349,7 @@ public final class AttendanceService {
     /**
      * Actualizar un lugar de asistencia
      * <p>
-     * Cambia solo lo que manda; con archived: true lo archiva y su checador deja de funcionar.
+     * Cambia solo lo que manda; con archived: true lo archiva y su checador deja de funcionar. Sus reglas (methods, location_policy, photo_policy, offline_hours) son suyas; null vuelve a las de la empresa.
      * <p>
      * POST /v1/attendance/sites/{id}
      * <p>
@@ -375,7 +387,7 @@ public final class AttendanceService {
     /**
      * Cambiar la asistencia de un empleado
      * <p>
-     * Su lugar, su horario propio (null: el de la empresa), su rol de turnos (desde un día) o home office; lo que no mande queda igual.
+     * Su lugar, su horario propio (null: el de la empresa), su rol de turnos (desde un día), home office, sus formas de checar y su foto al checar (null: las de su lugar); lo que no mande queda igual.
      * <p>
      * POST /v1/attendance/people/{id}
      * <p>
@@ -391,6 +403,184 @@ public final class AttendanceService {
 
     public AttendancePerson updatePerson(String id) {
         return updatePerson(id, null, null);
+    }
+
+    /**
+     * Listar los checadores
+     * <p>
+     * Las tabletas de Reloj checador › Checadores (akc_…): las aprobadas, las que esperan aprobación (con el código que muestran) y las dadas de baja. Todas en una página.
+     * <p>
+     * GET /v1/attendance/kiosks
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/list-attendance-kiosks
+     */
+    public AttendanceKioskList listKiosks(ListAttendanceKiosksParams params, RequestOptions options) {
+        return api.request("GET", "/v1/attendance/kiosks", null, params, false, AttendanceKioskList.class, options);
+    }
+
+    public AttendanceKioskList listKiosks(ListAttendanceKiosksParams params) {
+        return listKiosks(params, null);
+    }
+
+    public AttendanceKioskList listKiosks() {
+        return listKiosks(null, null);
+    }
+
+    /**
+     * Aprobar un checador
+     * <p>
+     * Aprueba la tableta que muestra code al abrir el checador de un lugar (el código dura 30 minutos), con un nombre. Desde ahí acepta NIP y marcas sin conexión aunque «Solo checadores aprobados» esté activo.
+     * <p>
+     * POST /v1/attendance/kiosks/approve
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/approve-attendance-kiosk
+     */
+    public AttendanceKiosk approveKiosk(ApproveAttendanceKioskParams params, RequestOptions options) {
+        return api.request("POST", "/v1/attendance/kiosks/approve", params, null, true, AttendanceKiosk.class, options);
+    }
+
+    public AttendanceKiosk approveKiosk(ApproveAttendanceKioskParams params) {
+        return approveKiosk(params, null);
+    }
+
+    /**
+     * Cambiar o dar de baja un checador
+     * <p>
+     * Le cambia el nombre, o con revoked: true lo da de baja (o rechaza uno que espera): deja de funcionar al momento y hay que aprobarlo de nuevo.
+     * <p>
+     * POST /v1/attendance/kiosks/{id}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/update-attendance-kiosk
+     */
+    public AttendanceKiosk updateKiosk(String id, UpdateAttendanceKioskParams params, RequestOptions options) {
+        return api.request("POST", "/v1/attendance/kiosks/" + ApiClient.encode(id), params, null, true, AttendanceKiosk.class, options);
+    }
+
+    public AttendanceKiosk updateKiosk(String id, UpdateAttendanceKioskParams params) {
+        return updateKiosk(id, params, null);
+    }
+
+    public AttendanceKiosk updateKiosk(String id) {
+        return updateKiosk(id, null, null);
+    }
+
+    /**
+     * Listar las marcas rechazadas
+     * <p>
+     * Las marcas que el Reloj checador rechazó por sus reglas (forma de checar no permitida, fuera del radio, sin ubicación, sin foto, checador no aprobado), de la más nueva a la más vieja. Por omisión los últimos 30 días.
+     * <p>
+     * GET /v1/attendance/refusals
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/list-attendance-refusals
+     */
+    public Page<AttendanceRefusal> listRefusals(ListAttendanceRefusalsParams params, RequestOptions options) {
+        return api.list("/v1/attendance/refusals", params, AttendanceRefusal.class, options);
+    }
+
+    public Page<AttendanceRefusal> listRefusals(ListAttendanceRefusalsParams params) {
+        return listRefusals(params, null);
+    }
+
+    public Page<AttendanceRefusal> listRefusals() {
+        return listRefusals(null, null);
+    }
+
+    /** Listar las marcas rechazadas: todos, página por página ({@code for (var x : …AutoPaging(…))}). */
+    public Iterable<AttendanceRefusal> listRefusalsAutoPaging(ListAttendanceRefusalsParams params, RequestOptions options) {
+        return listRefusals(params, options).autoPagingIterable();
+    }
+
+    public Iterable<AttendanceRefusal> listRefusalsAutoPaging(ListAttendanceRefusalsParams params) {
+        return listRefusalsAutoPaging(params, null);
+    }
+
+    public Iterable<AttendanceRefusal> listRefusalsAutoPaging() {
+        return listRefusalsAutoPaging(null, null);
+    }
+
+    /**
+     * Listar el historial de cambios
+     * <p>
+     * Cada cambio al registro y a sus reglas, del más nuevo al más viejo: marcas agregadas, cambiadas, quitadas o restauradas, notas de día (vacaciones, incapacidades…), horas extra autorizadas o rechazadas, correcciones pedidas por el empleado, semanas confirmadas y cambios de reglas, lugares, turnos y checadores, con quién, cuándo y por qué. Solo se lee: nadie lo puede cambiar ni borrar.
+     * <p>
+     * GET /v1/attendance/audit
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/list-attendance-audit
+     */
+    public Page<AttendanceChange> listAudit(ListAttendanceAuditParams params, RequestOptions options) {
+        return api.list("/v1/attendance/audit", params, AttendanceChange.class, options);
+    }
+
+    public Page<AttendanceChange> listAudit(ListAttendanceAuditParams params) {
+        return listAudit(params, null);
+    }
+
+    public Page<AttendanceChange> listAudit() {
+        return listAudit(null, null);
+    }
+
+    /** Listar el historial de cambios: todos, página por página ({@code for (var x : …AutoPaging(…))}). */
+    public Iterable<AttendanceChange> listAuditAutoPaging(ListAttendanceAuditParams params, RequestOptions options) {
+        return listAudit(params, options).autoPagingIterable();
+    }
+
+    public Iterable<AttendanceChange> listAuditAutoPaging(ListAttendanceAuditParams params) {
+        return listAuditAutoPaging(params, null);
+    }
+
+    public Iterable<AttendanceChange> listAuditAutoPaging() {
+        return listAuditAutoPaging(null, null);
+    }
+
+    /**
+     * Listar las correcciones pedidas
+     * <p>
+     * Las correcciones que los empleados pidieron desde su enlace (una marca que olvidaron o que hicieron mal, con su motivo), de la más nueva a la más vieja. Por omisión solo las que esperan respuesta.
+     * <p>
+     * GET /v1/attendance/requests
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/list-attendance-requests
+     */
+    public Page<AttendanceRequest> listRequests(ListAttendanceRequestsParams params, RequestOptions options) {
+        return api.list("/v1/attendance/requests", params, AttendanceRequest.class, options);
+    }
+
+    public Page<AttendanceRequest> listRequests(ListAttendanceRequestsParams params) {
+        return listRequests(params, null);
+    }
+
+    public Page<AttendanceRequest> listRequests() {
+        return listRequests(null, null);
+    }
+
+    /** Listar las correcciones pedidas: todos, página por página ({@code for (var x : …AutoPaging(…))}). */
+    public Iterable<AttendanceRequest> listRequestsAutoPaging(ListAttendanceRequestsParams params, RequestOptions options) {
+        return listRequests(params, options).autoPagingIterable();
+    }
+
+    public Iterable<AttendanceRequest> listRequestsAutoPaging(ListAttendanceRequestsParams params) {
+        return listRequestsAutoPaging(params, null);
+    }
+
+    public Iterable<AttendanceRequest> listRequestsAutoPaging() {
+        return listRequestsAutoPaging(null, null);
+    }
+
+    /**
+     * Aprobar o rechazar una corrección
+     * <p>
+     * Aprobada, se hace la marca que pidió el empleado (o se cambia la que estaba mal, que queda tachada) con su motivo; rechazada, no se hace nada y el empleado ve comment en su enlace. Las dos quedan en el historial y le llega un aviso al empleado. Una corrección se resuelve una sola vez.
+     * <p>
+     * POST /v1/attendance/requests/{id}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/resolve-attendance-request
+     */
+    public AttendanceRequest resolveRequest(String id, ResolveAttendanceRequestParams params, RequestOptions options) {
+        return api.request("POST", "/v1/attendance/requests/" + ApiClient.encode(id), params, null, true, AttendanceRequest.class, options);
+    }
+
+    public AttendanceRequest resolveRequest(String id, ResolveAttendanceRequestParams params) {
+        return resolveRequest(id, params, null);
     }
 
     /**

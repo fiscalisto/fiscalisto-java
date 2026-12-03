@@ -6,7 +6,7 @@
 
   <groupId>com.fiscalisto</groupId>
   <artifactId>fiscalisto</artifactId>
-  <version>0.1.229</version>
+  <version>0.1.230</version>
   <packaging>jar</packaging>
 
   <name>Fiscalisto</name>

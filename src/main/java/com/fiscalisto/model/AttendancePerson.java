@@ -71,6 +71,26 @@ public class AttendancePerson {
     private Boolean remoteAllowed;
 
     /**
+     * Sus propias formas de checar, o null: las de su lugar.
+     */
+    @JsonProperty("methods")
+    private List<String> methods;
+
+    /**
+     * Su propia foto al checar, o null: la de su lugar.
+     * <p>
+     * Valores: off, optional, required.
+     */
+    @JsonProperty("photo_policy")
+    private String photoPolicy;
+
+    /**
+     * Las reglas que le aplican en su lugar.
+     */
+    @JsonProperty("rules")
+    private AttendancePersonRules rules;
+
+    /**
      * true si ya tiene su enlace para marcar.
      */
     @JsonProperty("has_link")
@@ -192,6 +212,44 @@ public class AttendancePerson {
 
     public AttendancePerson setRemoteAllowed(Boolean remoteAllowed) {
         this.remoteAllowed = remoteAllowed;
+        return this;
+    }
+
+    /**
+     * Sus propias formas de checar, o null: las de su lugar.
+     */
+    public List<String> getMethods() {
+        return methods;
+    }
+
+    public AttendancePerson setMethods(List<String> methods) {
+        this.methods = methods;
+        return this;
+    }
+
+    /**
+     * Su propia foto al checar, o null: la de su lugar.
+     * <p>
+     * Valores: off, optional, required.
+     */
+    public String getPhotoPolicy() {
+        return photoPolicy;
+    }
+
+    public AttendancePerson setPhotoPolicy(String photoPolicy) {
+        this.photoPolicy = photoPolicy;
+        return this;
+    }
+
+    /**
+     * Las reglas que le aplican en su lugar.
+     */
+    public AttendancePersonRules getRules() {
+        return rules;
+    }
+
+    public AttendancePerson setRules(AttendancePersonRules rules) {
+        this.rules = rules;
         return this;
     }
 

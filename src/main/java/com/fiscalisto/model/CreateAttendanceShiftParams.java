@@ -58,6 +58,12 @@ public class CreateAttendanceShiftParams {
     private String color;
 
     /**
+     * true: guardia de más de 12 horas (24×24, 24×48), de un tramo y hasta 24 horas (08:00 a 08:00), pactada como jornada continua (LFT art. 59). Sus horas son la jornada del día; lo que pase son horas extra. Por omisión false.
+     */
+    @JsonProperty("long_shift")
+    private Boolean longShift;
+
+    /**
      * El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo.
      */
     public String getIssuer() {
@@ -137,6 +143,18 @@ public class CreateAttendanceShiftParams {
 
     public CreateAttendanceShiftParams setColor(String color) {
         this.color = color;
+        return this;
+    }
+
+    /**
+     * true: guardia de más de 12 horas (24×24, 24×48), de un tramo y hasta 24 horas (08:00 a 08:00), pactada como jornada continua (LFT art. 59). Sus horas son la jornada del día; lo que pase son horas extra. Por omisión false.
+     */
+    public Boolean getLongShift() {
+        return longShift;
+    }
+
+    public CreateAttendanceShiftParams setLongShift(Boolean longShift) {
+        this.longShift = longShift;
         return this;
     }
 }

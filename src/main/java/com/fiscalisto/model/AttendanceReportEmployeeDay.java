@@ -7,6 +7,8 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.Map;
+
 /**
  * AttendanceReportEmployeeDay: AttendanceReportEmployeeDay.
  */
@@ -54,6 +56,18 @@ public class AttendanceReportEmployeeDay {
     private Long lateMinutes;
 
     /**
+     * Minutos de salida anticipada: antes de la hora de salida, pasada la tolerancia de salida anticipada. Se muestran; la nómina no los descuenta.
+     */
+    @JsonProperty("early_leave_minutes")
+    private Long earlyLeaveMinutes;
+
+    /**
+     * Las marcas (atm_…) que cuentan a otra hora que la marcada, por el redondeo o porque llegar antes no cuenta como horas extra: marca → HH:MM que cuenta. La marca no cambia.
+     */
+    @JsonProperty("counted")
+    private Map<String, String> counted;
+
+    /**
      * Minutos de más ese día (horas extra).
      */
     @JsonProperty("overtime_minutes")
@@ -78,6 +92,12 @@ public class AttendanceReportEmployeeDay {
     private Long weekExcessMinutes;
 
     /**
+     * De una guardia (24×24, 24×48), los minutos que pasan de la jornada ordinaria de la semana. Un aviso: cuentan como horas extra (y en week_excess_minutes) solo con guardia_overtime.
+     */
+    @JsonProperty("guardia_excess_minutes")
+    private Long guardiaExcessMinutes;
+
+    /**
      * La nota del día que puso la empresa, o null.
      * <p>
      * Valores: vacaciones, incapacidad, permiso_con_goce, permiso_sin_goce, descanso, festivo, falta.
@@ -86,10 +106,32 @@ public class AttendanceReportEmployeeDay {
     private String note;
 
     /**
+     * Con nota incapacidad, su tipo del IMSS (c_TipoIncapacidad): 01 riesgo de trabajo, 02 enfermedad general, 03 maternidad, 04 licencia por cuidados médicos de hijos con cáncer; o null.
+     * <p>
+     * Valores: 01, 02, 03, 04.
+     */
+    @JsonProperty("disability_type")
+    private String disabilityType;
+
+    /**
+     * Con nota incapacidad, el folio del certificado del IMSS (2 letras y 6 números), o null.
+     */
+    @JsonProperty("disability_folio")
+    private String disabilityFolio;
+
+    /**
      * El nombre del día festivo, o null.
      */
     @JsonProperty("holiday")
     private String holiday;
+
+    /**
+     * descanso: trabajó su día de descanso de la semana (LFT art. 73); festivo: trabajó un día de descanso obligatorio (art. 75). Se pagan con salario doble y no son horas extra, salvo lo que pase de su jornada. null en un día normal.
+     * <p>
+     * Valores: descanso, festivo.
+     */
+    @JsonProperty("worked_on")
+    private String workedOn;
 
     /**
      * AAAA-MM-DD.
@@ -178,6 +220,35 @@ public class AttendanceReportEmployeeDay {
     }
 
     /**
+     * Minutos de salida anticipada: antes de la hora de salida, pasada la tolerancia de salida anticipada. Se muestran; la nómina no los descuenta.
+     */
+    public Long getEarlyLeaveMinutes() {
+        return earlyLeaveMinutes;
+    }
+
+    public AttendanceReportEmployeeDay setEarlyLeaveMinutes(Long earlyLeaveMinutes) {
+        this.earlyLeaveMinutes = earlyLeaveMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceReportEmployeeDay setEarlyLeaveMinutes(long earlyLeaveMinutes) {
+        return setEarlyLeaveMinutes(Long.valueOf(earlyLeaveMinutes));
+    }
+
+    /**
+     * Las marcas (atm_…) que cuentan a otra hora que la marcada, por el redondeo o porque llegar antes no cuenta como horas extra: marca → HH:MM que cuenta. La marca no cambia.
+     */
+    public Map<String, String> getCounted() {
+        return counted;
+    }
+
+    public AttendanceReportEmployeeDay setCounted(Map<String, String> counted) {
+        this.counted = counted;
+        return this;
+    }
+
+    /**
      * Minutos de más ese día (horas extra).
      */
     public Long getOvertimeMinutes() {
@@ -246,6 +317,23 @@ public class AttendanceReportEmployeeDay {
     }
 
     /**
+     * De una guardia (24×24, 24×48), los minutos que pasan de la jornada ordinaria de la semana. Un aviso: cuentan como horas extra (y en week_excess_minutes) solo con guardia_overtime.
+     */
+    public Long getGuardiaExcessMinutes() {
+        return guardiaExcessMinutes;
+    }
+
+    public AttendanceReportEmployeeDay setGuardiaExcessMinutes(Long guardiaExcessMinutes) {
+        this.guardiaExcessMinutes = guardiaExcessMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceReportEmployeeDay setGuardiaExcessMinutes(long guardiaExcessMinutes) {
+        return setGuardiaExcessMinutes(Long.valueOf(guardiaExcessMinutes));
+    }
+
+    /**
      * La nota del día que puso la empresa, o null.
      * <p>
      * Valores: vacaciones, incapacidad, permiso_con_goce, permiso_sin_goce, descanso, festivo, falta.
@@ -260,6 +348,32 @@ public class AttendanceReportEmployeeDay {
     }
 
     /**
+     * Con nota incapacidad, su tipo del IMSS (c_TipoIncapacidad): 01 riesgo de trabajo, 02 enfermedad general, 03 maternidad, 04 licencia por cuidados médicos de hijos con cáncer; o null.
+     * <p>
+     * Valores: 01, 02, 03, 04.
+     */
+    public String getDisabilityType() {
+        return disabilityType;
+    }
+
+    public AttendanceReportEmployeeDay setDisabilityType(String disabilityType) {
+        this.disabilityType = disabilityType;
+        return this;
+    }
+
+    /**
+     * Con nota incapacidad, el folio del certificado del IMSS (2 letras y 6 números), o null.
+     */
+    public String getDisabilityFolio() {
+        return disabilityFolio;
+    }
+
+    public AttendanceReportEmployeeDay setDisabilityFolio(String disabilityFolio) {
+        this.disabilityFolio = disabilityFolio;
+        return this;
+    }
+
+    /**
      * El nombre del día festivo, o null.
      */
     public String getHoliday() {
@@ -268,6 +382,20 @@ public class AttendanceReportEmployeeDay {
 
     public AttendanceReportEmployeeDay setHoliday(String holiday) {
         this.holiday = holiday;
+        return this;
+    }
+
+    /**
+     * descanso: trabajó su día de descanso de la semana (LFT art. 73); festivo: trabajó un día de descanso obligatorio (art. 75). Se pagan con salario doble y no son horas extra, salvo lo que pase de su jornada. null en un día normal.
+     * <p>
+     * Valores: descanso, festivo.
+     */
+    public String getWorkedOn() {
+        return workedOn;
+    }
+
+    public AttendanceReportEmployeeDay setWorkedOn(String workedOn) {
+        this.workedOn = workedOn;
         return this;
     }
 }

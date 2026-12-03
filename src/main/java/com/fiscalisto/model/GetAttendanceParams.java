@@ -27,7 +27,7 @@ public class GetAttendanceParams {
     private String from;
 
     /**
-     * Último día, AAAA-MM-DD (hasta 92 días después de from).
+     * Último día, AAAA-MM-DD (hasta 366 días después de from).
      * <p>
      * Obligatorio.
      */
@@ -67,7 +67,7 @@ public class GetAttendanceParams {
     }
 
     /**
-     * Último día, AAAA-MM-DD (hasta 92 días después de from).
+     * Último día, AAAA-MM-DD (hasta 366 días después de from).
      * <p>
      * Obligatorio.
      */

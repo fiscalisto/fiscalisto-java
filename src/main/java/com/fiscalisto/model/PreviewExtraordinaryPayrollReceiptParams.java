@@ -107,6 +107,12 @@ public class PreviewExtraordinaryPayrollReceiptParams {
     private Map<String, String> metadata;
 
     /**
+     * finiquito: un último día trabajado supuesto, para simular el finiquito o la liquidación sin dar de baja al empleado: no cambia su end_date, no deja movimiento de baja en el IMSS ni timbra (simulation: true). Con exit_reason compare renuncia y despido. payment_date puede ser ese mismo día; el confirmation_token de una simulación no sirve para timbrar: registre la baja (POST /v1/employees/{id} con end_date y exit_reason) y calcúlelo de nuevo. Solo días del año cuyas tablas ya se cargaron.
+     */
+    @JsonProperty("end_date")
+    private String endDate;
+
+    /**
      * El empleado (emp_…).
      * <p>
      * Obligatorio.
@@ -296,6 +302,18 @@ public class PreviewExtraordinaryPayrollReceiptParams {
 
     public PreviewExtraordinaryPayrollReceiptParams setMetadata(Map<String, String> metadata) {
         this.metadata = metadata;
+        return this;
+    }
+
+    /**
+     * finiquito: un último día trabajado supuesto, para simular el finiquito o la liquidación sin dar de baja al empleado: no cambia su end_date, no deja movimiento de baja en el IMSS ni timbra (simulation: true). Con exit_reason compare renuncia y despido. payment_date puede ser ese mismo día; el confirmation_token de una simulación no sirve para timbrar: registre la baja (POST /v1/employees/{id} con end_date y exit_reason) y calcúlelo de nuevo. Solo días del año cuyas tablas ya se cargaron.
+     */
+    public String getEndDate() {
+        return endDate;
+    }
+
+    public PreviewExtraordinaryPayrollReceiptParams setEndDate(String endDate) {
+        this.endDate = endDate;
         return this;
     }
 }

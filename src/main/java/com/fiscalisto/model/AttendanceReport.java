@@ -81,6 +81,20 @@ public class AttendanceReport {
     private String dailyJornada;
 
     /**
+     * Cuántos retardos suman una falta, o null si la regla está apagada.
+     */
+    @JsonProperty("lates_per_absence")
+    private Long latesPerAbsence;
+
+    /**
+     * Dónde se cuentan los retardos que suman una falta: period (el periodo pedido) o month (el mes de calendario, con sus días antes del periodo).
+     * <p>
+     * Valores: period, month.
+     */
+    @JsonProperty("lates_scope")
+    private String latesScope;
+
+    /**
      * Cada empleado del emisor en el periodo.
      */
     @JsonProperty("employees")
@@ -228,6 +242,37 @@ public class AttendanceReport {
 
     public AttendanceReport setDailyJornada(String dailyJornada) {
         this.dailyJornada = dailyJornada;
+        return this;
+    }
+
+    /**
+     * Cuántos retardos suman una falta, o null si la regla está apagada.
+     */
+    public Long getLatesPerAbsence() {
+        return latesPerAbsence;
+    }
+
+    public AttendanceReport setLatesPerAbsence(Long latesPerAbsence) {
+        this.latesPerAbsence = latesPerAbsence;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceReport setLatesPerAbsence(long latesPerAbsence) {
+        return setLatesPerAbsence(Long.valueOf(latesPerAbsence));
+    }
+
+    /**
+     * Dónde se cuentan los retardos que suman una falta: period (el periodo pedido) o month (el mes de calendario, con sus días antes del periodo).
+     * <p>
+     * Valores: period, month.
+     */
+    public String getLatesScope() {
+        return latesScope;
+    }
+
+    public AttendanceReport setLatesScope(String latesScope) {
+        this.latesScope = latesScope;
         return this;
     }
 

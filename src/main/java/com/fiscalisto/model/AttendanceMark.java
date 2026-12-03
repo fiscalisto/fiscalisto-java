@@ -88,7 +88,7 @@ public class AttendanceMark {
     private BigDecimal distanceM;
 
     /**
-     * Notas para revisar (la marca nunca se rechaza por ellas): no_location (no dio su ubicación), far (lejos del lugar), imprecise (ubicación imprecisa), remote (fuera de la sucursal), new_device (un celular nuevo), offline (se hizo sin conexión y llegó después; at es la hora en que se hizo, corregida por el reloj del celular), code_time (sin conexión, con un código del checador de otra hora).
+     * Notas para revisar (la marca nunca se rechaza por ellas): no_location (no dio su ubicación), far (lejos del lugar), imprecise (ubicación imprecisa), remote (fuera de la sucursal), new_device (un celular nuevo), offline (se hizo sin conexión y llegó después; at es la hora en que se hizo, corregida por el reloj del celular), code_time (sin conexión, con un código del checador de otra hora), clock_skew (sin conexión, y el reloj del celular o la tableta estaba más de 5 minutos desfasado al enviarla: revise su hora), no_photo (la foto era opcional y no la tomó).
      */
     @JsonProperty("flags")
     private List<String> flags;
@@ -128,6 +128,24 @@ public class AttendanceMark {
      */
     @JsonProperty("voided_at")
     private String voidedAt;
+
+    /**
+     * true si tiene una foto tomada al checar que aún se guarda (se ve en la app; la API no la entrega).
+     */
+    @JsonProperty("photo")
+    private Boolean photo;
+
+    /**
+     * Cuándo se tomó su foto (queda aunque la foto ya se haya borrado), o null.
+     */
+    @JsonProperty("photo_taken_at")
+    private String photoTakenAt;
+
+    /**
+     * El checador aprobado (akc_…) en el que se hizo, o null.
+     */
+    @JsonProperty("kiosk")
+    private String kiosk;
 
     /**
      * Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_).
@@ -282,7 +300,7 @@ public class AttendanceMark {
     }
 
     /**
-     * Notas para revisar (la marca nunca se rechaza por ellas): no_location (no dio su ubicación), far (lejos del lugar), imprecise (ubicación imprecisa), remote (fuera de la sucursal), new_device (un celular nuevo), offline (se hizo sin conexión y llegó después; at es la hora en que se hizo, corregida por el reloj del celular), code_time (sin conexión, con un código del checador de otra hora).
+     * Notas para revisar (la marca nunca se rechaza por ellas): no_location (no dio su ubicación), far (lejos del lugar), imprecise (ubicación imprecisa), remote (fuera de la sucursal), new_device (un celular nuevo), offline (se hizo sin conexión y llegó después; at es la hora en que se hizo, corregida por el reloj del celular), code_time (sin conexión, con un código del checador de otra hora), clock_skew (sin conexión, y el reloj del celular o la tableta estaba más de 5 minutos desfasado al enviarla: revise su hora), no_photo (la foto era opcional y no la tomó).
      */
     public List<String> getFlags() {
         return flags;
@@ -362,6 +380,42 @@ public class AttendanceMark {
 
     public AttendanceMark setVoidedAt(String voidedAt) {
         this.voidedAt = voidedAt;
+        return this;
+    }
+
+    /**
+     * true si tiene una foto tomada al checar que aún se guarda (se ve en la app; la API no la entrega).
+     */
+    public Boolean getPhoto() {
+        return photo;
+    }
+
+    public AttendanceMark setPhoto(Boolean photo) {
+        this.photo = photo;
+        return this;
+    }
+
+    /**
+     * Cuándo se tomó su foto (queda aunque la foto ya se haya borrado), o null.
+     */
+    public String getPhotoTakenAt() {
+        return photoTakenAt;
+    }
+
+    public AttendanceMark setPhotoTakenAt(String photoTakenAt) {
+        this.photoTakenAt = photoTakenAt;
+        return this;
+    }
+
+    /**
+     * El checador aprobado (akc_…) en el que se hizo, o null.
+     */
+    public String getKiosk() {
+        return kiosk;
+    }
+
+    public AttendanceMark setKiosk(String kiosk) {
+        this.kiosk = kiosk;
         return this;
     }
 }

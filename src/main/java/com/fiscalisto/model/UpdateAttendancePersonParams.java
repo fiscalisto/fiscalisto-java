@@ -39,6 +39,20 @@ public class UpdateAttendancePersonParams {
     private Boolean remoteAllowed;
 
     /**
+     * Sus propias formas de checar (kiosk_qr, printed_qr, kiosk_pin); null: las de su lugar. Marcar fuera sigue a remote_allowed.
+     */
+    @JsonProperty("methods")
+    private List<String> methods;
+
+    /**
+     * Su propia foto al checar (off, optional, required); null: la de su lugar. Pedir foto necesita el aviso de privacidad aceptado.
+     * <p>
+     * Valores: off, optional, required.
+     */
+    @JsonProperty("photo_policy")
+    private String photoPolicy;
+
+    /**
      * Dónde marca (ast_…), o null: en cualquier lugar.
      */
     public String getSite() {
@@ -83,6 +97,32 @@ public class UpdateAttendancePersonParams {
 
     public UpdateAttendancePersonParams setRemoteAllowed(Boolean remoteAllowed) {
         this.remoteAllowed = remoteAllowed;
+        return this;
+    }
+
+    /**
+     * Sus propias formas de checar (kiosk_qr, printed_qr, kiosk_pin); null: las de su lugar. Marcar fuera sigue a remote_allowed.
+     */
+    public List<String> getMethods() {
+        return methods;
+    }
+
+    public UpdateAttendancePersonParams setMethods(List<String> methods) {
+        this.methods = methods;
+        return this;
+    }
+
+    /**
+     * Su propia foto al checar (off, optional, required); null: la de su lugar. Pedir foto necesita el aviso de privacidad aceptado.
+     * <p>
+     * Valores: off, optional, required.
+     */
+    public String getPhotoPolicy() {
+        return photoPolicy;
+    }
+
+    public UpdateAttendancePersonParams setPhotoPolicy(String photoPolicy) {
+        this.photoPolicy = photoPolicy;
         return this;
     }
 }

@@ -95,7 +95,7 @@ public final class PayrollReceiptsService {
     /**
      * Calcular un aguinaldo, PTU o finiquito sin timbrar
      * <p>
-     * El recibo extraordinario como se timbraría (lo que paga, su parte exenta, el ISR con los dos cálculos y el neto), sin timbrar ni usar timbres, con el confirmation_token que lo timbra tal cual.
+     * El recibo extraordinario como se timbraría (lo que paga, su parte exenta, el ISR con los dos cálculos y el neto), sin timbrar ni usar timbres, con el confirmation_token que lo timbra tal cual. Con end_date simula el finiquito o la liquidación de un empleado sin baja registrada (cuánto costaría que se vaya): no lo da de baja, no deja movimiento en el IMSS y no se puede timbrar.
      * <p>
      * POST /v1/payroll_receipts/extraordinary/preview
      * <p>

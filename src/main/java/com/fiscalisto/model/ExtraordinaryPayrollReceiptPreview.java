@@ -36,6 +36,12 @@ public class ExtraordinaryPayrollReceiptPreview {
     private String confirmationToken;
 
     /**
+     * true si se calculó con un end_date supuesto (simulación): el empleado no se dio de baja y este cálculo no se puede timbrar.
+     */
+    @JsonProperty("simulation")
+    private Boolean simulation;
+
+    /**
      * El empleado (emp_…).
      */
     @JsonProperty("employee")
@@ -136,6 +142,18 @@ public class ExtraordinaryPayrollReceiptPreview {
 
     public ExtraordinaryPayrollReceiptPreview setConfirmationToken(String confirmationToken) {
         this.confirmationToken = confirmationToken;
+        return this;
+    }
+
+    /**
+     * true si se calculó con un end_date supuesto (simulación): el empleado no se dio de baja y este cálculo no se puede timbrar.
+     */
+    public Boolean getSimulation() {
+        return simulation;
+    }
+
+    public ExtraordinaryPayrollReceiptPreview setSimulation(Boolean simulation) {
+        this.simulation = simulation;
         return this;
     }
 

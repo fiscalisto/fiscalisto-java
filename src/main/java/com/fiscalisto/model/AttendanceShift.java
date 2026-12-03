@@ -66,6 +66,12 @@ public class AttendanceShift {
     private Boolean breakPaid;
 
     /**
+     * true: guardia de más de 12 horas (24×24, 24×48), pactada como jornada continua (LFT art. 59): sus horas son la jornada del día y lo que pase son horas extra.
+     */
+    @JsonProperty("long_shift")
+    private Boolean longShift;
+
+    /**
      * Minutos de jornada del turno.
      */
     @JsonProperty("minutes")
@@ -197,6 +203,18 @@ public class AttendanceShift {
 
     public AttendanceShift setBreakPaid(Boolean breakPaid) {
         this.breakPaid = breakPaid;
+        return this;
+    }
+
+    /**
+     * true: guardia de más de 12 horas (24×24, 24×48), pactada como jornada continua (LFT art. 59): sus horas son la jornada del día y lo que pase son horas extra.
+     */
+    public Boolean getLongShift() {
+        return longShift;
+    }
+
+    public AttendanceShift setLongShift(Boolean longShift) {
+        this.longShift = longShift;
         return this;
     }
 

@@ -65,6 +65,12 @@ public class AttendanceReportEmployee {
     private Long disabilityDays;
 
     /**
+     * Esos días por tipo de incapacidad del IMSS (01 a 04); los que no tienen tipo no aparecen.
+     */
+    @JsonProperty("disability_by_type")
+    private AttendanceReportEmployeeDisabilityByType disabilityByType;
+
+    /**
      * Días con nota de vacaciones.
      */
     @JsonProperty("vacation_days")
@@ -81,6 +87,24 @@ public class AttendanceReportEmployee {
      */
     @JsonProperty("late_minutes")
     private Long lateMinutes;
+
+    /**
+     * Faltas por retardos: las que suman sus retardos con «Retardos que suman una falta» (lates_per_absence). Aparte de absences; la nómina las sugiere marcadas como de retardos.
+     */
+    @JsonProperty("lates_absences")
+    private Long latesAbsences;
+
+    /**
+     * Cuántos días salió antes de su hora (salida anticipada).
+     */
+    @JsonProperty("early_leave_count")
+    private Long earlyLeaveCount;
+
+    /**
+     * Minutos de salida anticipada en total. Se muestran; la nómina no los descuenta.
+     */
+    @JsonProperty("early_leave_minutes")
+    private Long earlyLeaveMinutes;
 
     /**
      * Días con una marca sin su pareja (sin salida).
@@ -119,6 +143,12 @@ public class AttendanceReportEmployee {
     private Long weekExcessMinutes;
 
     /**
+     * Horas de guardia (24×24, 24×48) que pasan de la jornada ordinaria de la semana: un aviso, que se paga como horas extra solo con guardia_overtime.
+     */
+    @JsonProperty("guardia_excess_minutes")
+    private Long guardiaExcessMinutes;
+
+    /**
      * Minutos de más que nadie autorizó: quedan en el registro y no cuentan para la nómina.
      */
     @JsonProperty("unapproved_overtime_minutes")
@@ -131,16 +161,22 @@ public class AttendanceReportEmployee {
     private Long rejectedOvertimeMinutes;
 
     /**
-     * Días de descanso en que trabajó.
+     * Días de descanso en que trabajó, uno por semana como máximo (LFT art. 69): salario doble cada uno (art. 73).
      */
     @JsonProperty("rest_days_worked")
     private Long restDaysWorked;
 
     /**
-     * Días festivos en que trabajó.
+     * Días festivos en que trabajó: salario doble cada uno (art. 75). Un festivo que cae en su descanso cuenta aquí, una vez.
      */
     @JsonProperty("holidays_worked")
     private Long holidaysWorked;
+
+    /**
+     * Domingos en que trabajó: su prima dominical (LFT art. 71).
+     */
+    @JsonProperty("sundays_worked")
+    private Long sundaysWorked;
 
     /**
      * Semanas que el empleado confirmó en su enlace.
@@ -294,6 +330,18 @@ public class AttendanceReportEmployee {
     }
 
     /**
+     * Esos días por tipo de incapacidad del IMSS (01 a 04); los que no tienen tipo no aparecen.
+     */
+    public AttendanceReportEmployeeDisabilityByType getDisabilityByType() {
+        return disabilityByType;
+    }
+
+    public AttendanceReportEmployee setDisabilityByType(AttendanceReportEmployeeDisabilityByType disabilityByType) {
+        this.disabilityByType = disabilityByType;
+        return this;
+    }
+
+    /**
      * Días con nota de vacaciones.
      */
     public Long getVacationDays() {
@@ -342,6 +390,57 @@ public class AttendanceReportEmployee {
     @JsonIgnore
     public AttendanceReportEmployee setLateMinutes(long lateMinutes) {
         return setLateMinutes(Long.valueOf(lateMinutes));
+    }
+
+    /**
+     * Faltas por retardos: las que suman sus retardos con «Retardos que suman una falta» (lates_per_absence). Aparte de absences; la nómina las sugiere marcadas como de retardos.
+     */
+    public Long getLatesAbsences() {
+        return latesAbsences;
+    }
+
+    public AttendanceReportEmployee setLatesAbsences(Long latesAbsences) {
+        this.latesAbsences = latesAbsences;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceReportEmployee setLatesAbsences(long latesAbsences) {
+        return setLatesAbsences(Long.valueOf(latesAbsences));
+    }
+
+    /**
+     * Cuántos días salió antes de su hora (salida anticipada).
+     */
+    public Long getEarlyLeaveCount() {
+        return earlyLeaveCount;
+    }
+
+    public AttendanceReportEmployee setEarlyLeaveCount(Long earlyLeaveCount) {
+        this.earlyLeaveCount = earlyLeaveCount;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceReportEmployee setEarlyLeaveCount(long earlyLeaveCount) {
+        return setEarlyLeaveCount(Long.valueOf(earlyLeaveCount));
+    }
+
+    /**
+     * Minutos de salida anticipada en total. Se muestran; la nómina no los descuenta.
+     */
+    public Long getEarlyLeaveMinutes() {
+        return earlyLeaveMinutes;
+    }
+
+    public AttendanceReportEmployee setEarlyLeaveMinutes(Long earlyLeaveMinutes) {
+        this.earlyLeaveMinutes = earlyLeaveMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceReportEmployee setEarlyLeaveMinutes(long earlyLeaveMinutes) {
+        return setEarlyLeaveMinutes(Long.valueOf(earlyLeaveMinutes));
     }
 
     /**
@@ -447,6 +546,23 @@ public class AttendanceReportEmployee {
     }
 
     /**
+     * Horas de guardia (24×24, 24×48) que pasan de la jornada ordinaria de la semana: un aviso, que se paga como horas extra solo con guardia_overtime.
+     */
+    public Long getGuardiaExcessMinutes() {
+        return guardiaExcessMinutes;
+    }
+
+    public AttendanceReportEmployee setGuardiaExcessMinutes(Long guardiaExcessMinutes) {
+        this.guardiaExcessMinutes = guardiaExcessMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceReportEmployee setGuardiaExcessMinutes(long guardiaExcessMinutes) {
+        return setGuardiaExcessMinutes(Long.valueOf(guardiaExcessMinutes));
+    }
+
+    /**
      * Minutos de más que nadie autorizó: quedan en el registro y no cuentan para la nómina.
      */
     public Long getUnapprovedOvertimeMinutes() {
@@ -481,7 +597,7 @@ public class AttendanceReportEmployee {
     }
 
     /**
-     * Días de descanso en que trabajó.
+     * Días de descanso en que trabajó, uno por semana como máximo (LFT art. 69): salario doble cada uno (art. 73).
      */
     public Long getRestDaysWorked() {
         return restDaysWorked;
@@ -498,7 +614,7 @@ public class AttendanceReportEmployee {
     }
 
     /**
-     * Días festivos en que trabajó.
+     * Días festivos en que trabajó: salario doble cada uno (art. 75). Un festivo que cae en su descanso cuenta aquí, una vez.
      */
     public Long getHolidaysWorked() {
         return holidaysWorked;
@@ -512,6 +628,23 @@ public class AttendanceReportEmployee {
     @JsonIgnore
     public AttendanceReportEmployee setHolidaysWorked(long holidaysWorked) {
         return setHolidaysWorked(Long.valueOf(holidaysWorked));
+    }
+
+    /**
+     * Domingos en que trabajó: su prima dominical (LFT art. 71).
+     */
+    public Long getSundaysWorked() {
+        return sundaysWorked;
+    }
+
+    public AttendanceReportEmployee setSundaysWorked(Long sundaysWorked) {
+        this.sundaysWorked = sundaysWorked;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceReportEmployee setSundaysWorked(long sundaysWorked) {
+        return setSundaysWorked(Long.valueOf(sundaysWorked));
     }
 
     /**

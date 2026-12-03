@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * AttendanceSite: Un lugar donde se marca asistencia: una planta, una tienda, una obra.
@@ -70,16 +71,88 @@ public class AttendanceSite {
     private Long radiusM;
 
     /**
-     * true si pide la ubicación al marcar por teléfono.
+     * true si pide la ubicación al marcar por teléfono (rules.location_policy no es off).
      */
     @JsonProperty("ask_location")
     private Boolean askLocation;
 
     /**
-     * true si su checador pide el PIN de cada persona.
+     * true si su checador acepta número y NIP (rules.methods tiene kiosk_pin).
      */
     @JsonProperty("kiosk_pin")
     private Boolean kioskPin;
+
+    /**
+     * Sus propias formas de checar, o null: las de la empresa.
+     */
+    @JsonProperty("methods")
+    private List<String> methods;
+
+    /**
+     * Su propia regla de ubicación, o null: la de la empresa.
+     * <p>
+     * Valores: off, flag, block.
+     */
+    @JsonProperty("location_policy")
+    private String locationPolicy;
+
+    /**
+     * Su propia foto al checar, o null: la de la empresa.
+     * <p>
+     * Valores: off, optional, required.
+     */
+    @JsonProperty("photo_policy")
+    private String photoPolicy;
+
+    /**
+     * Sus propias horas para marcas sin conexión, o null: las de la empresa.
+     */
+    @JsonProperty("offline_hours")
+    private Long offlineHours;
+
+    /**
+     * Las reglas que aplican ahí: las suyas, si no las de la empresa.
+     */
+    @JsonProperty("rules")
+    private AttendanceSiteRules rules;
+
+    /**
+     * Su propia tolerancia de retardo, o null: la de la empresa.
+     */
+    @JsonProperty("tolerance_minutes")
+    private Long toleranceMinutes;
+
+    /**
+     * Su propia tolerancia de horas extra, o null: la de la empresa.
+     */
+    @JsonProperty("overtime_tolerance_minutes")
+    private Long overtimeToleranceMinutes;
+
+    /**
+     * Su propia tolerancia de salida anticipada, o null: la de la empresa.
+     */
+    @JsonProperty("early_leave_tolerance_minutes")
+    private Long earlyLeaveToleranceMinutes;
+
+    /**
+     * Su propio redondeo de marcas (0, 5, 10 o 15), o null: el de la empresa.
+     */
+    @JsonProperty("round_minutes")
+    private Long roundMinutes;
+
+    /**
+     * Su propia dirección del redondeo, o null: la de la empresa.
+     * <p>
+     * Valores: nearest, company, employee.
+     */
+    @JsonProperty("round_mode")
+    private String roundMode;
+
+    /**
+     * Las tolerancias y el redondeo que aplican ahí: los suyos, si no los de la empresa.
+     */
+    @JsonProperty("calculation_rules")
+    private AttendanceSiteCalculationRules calculationRules;
 
     /**
      * El enlace de su checador (tableta), o null si no tiene.
@@ -217,7 +290,7 @@ public class AttendanceSite {
     }
 
     /**
-     * true si pide la ubicación al marcar por teléfono.
+     * true si pide la ubicación al marcar por teléfono (rules.location_policy no es off).
      */
     public Boolean getAskLocation() {
         return askLocation;
@@ -229,7 +302,7 @@ public class AttendanceSite {
     }
 
     /**
-     * true si su checador pide el PIN de cada persona.
+     * true si su checador acepta número y NIP (rules.methods tiene kiosk_pin).
      */
     public Boolean getKioskPin() {
         return kioskPin;
@@ -237,6 +310,169 @@ public class AttendanceSite {
 
     public AttendanceSite setKioskPin(Boolean kioskPin) {
         this.kioskPin = kioskPin;
+        return this;
+    }
+
+    /**
+     * Sus propias formas de checar, o null: las de la empresa.
+     */
+    public List<String> getMethods() {
+        return methods;
+    }
+
+    public AttendanceSite setMethods(List<String> methods) {
+        this.methods = methods;
+        return this;
+    }
+
+    /**
+     * Su propia regla de ubicación, o null: la de la empresa.
+     * <p>
+     * Valores: off, flag, block.
+     */
+    public String getLocationPolicy() {
+        return locationPolicy;
+    }
+
+    public AttendanceSite setLocationPolicy(String locationPolicy) {
+        this.locationPolicy = locationPolicy;
+        return this;
+    }
+
+    /**
+     * Su propia foto al checar, o null: la de la empresa.
+     * <p>
+     * Valores: off, optional, required.
+     */
+    public String getPhotoPolicy() {
+        return photoPolicy;
+    }
+
+    public AttendanceSite setPhotoPolicy(String photoPolicy) {
+        this.photoPolicy = photoPolicy;
+        return this;
+    }
+
+    /**
+     * Sus propias horas para marcas sin conexión, o null: las de la empresa.
+     */
+    public Long getOfflineHours() {
+        return offlineHours;
+    }
+
+    public AttendanceSite setOfflineHours(Long offlineHours) {
+        this.offlineHours = offlineHours;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceSite setOfflineHours(long offlineHours) {
+        return setOfflineHours(Long.valueOf(offlineHours));
+    }
+
+    /**
+     * Las reglas que aplican ahí: las suyas, si no las de la empresa.
+     */
+    public AttendanceSiteRules getRules() {
+        return rules;
+    }
+
+    public AttendanceSite setRules(AttendanceSiteRules rules) {
+        this.rules = rules;
+        return this;
+    }
+
+    /**
+     * Su propia tolerancia de retardo, o null: la de la empresa.
+     */
+    public Long getToleranceMinutes() {
+        return toleranceMinutes;
+    }
+
+    public AttendanceSite setToleranceMinutes(Long toleranceMinutes) {
+        this.toleranceMinutes = toleranceMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceSite setToleranceMinutes(long toleranceMinutes) {
+        return setToleranceMinutes(Long.valueOf(toleranceMinutes));
+    }
+
+    /**
+     * Su propia tolerancia de horas extra, o null: la de la empresa.
+     */
+    public Long getOvertimeToleranceMinutes() {
+        return overtimeToleranceMinutes;
+    }
+
+    public AttendanceSite setOvertimeToleranceMinutes(Long overtimeToleranceMinutes) {
+        this.overtimeToleranceMinutes = overtimeToleranceMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceSite setOvertimeToleranceMinutes(long overtimeToleranceMinutes) {
+        return setOvertimeToleranceMinutes(Long.valueOf(overtimeToleranceMinutes));
+    }
+
+    /**
+     * Su propia tolerancia de salida anticipada, o null: la de la empresa.
+     */
+    public Long getEarlyLeaveToleranceMinutes() {
+        return earlyLeaveToleranceMinutes;
+    }
+
+    public AttendanceSite setEarlyLeaveToleranceMinutes(Long earlyLeaveToleranceMinutes) {
+        this.earlyLeaveToleranceMinutes = earlyLeaveToleranceMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceSite setEarlyLeaveToleranceMinutes(long earlyLeaveToleranceMinutes) {
+        return setEarlyLeaveToleranceMinutes(Long.valueOf(earlyLeaveToleranceMinutes));
+    }
+
+    /**
+     * Su propio redondeo de marcas (0, 5, 10 o 15), o null: el de la empresa.
+     */
+    public Long getRoundMinutes() {
+        return roundMinutes;
+    }
+
+    public AttendanceSite setRoundMinutes(Long roundMinutes) {
+        this.roundMinutes = roundMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public AttendanceSite setRoundMinutes(long roundMinutes) {
+        return setRoundMinutes(Long.valueOf(roundMinutes));
+    }
+
+    /**
+     * Su propia dirección del redondeo, o null: la de la empresa.
+     * <p>
+     * Valores: nearest, company, employee.
+     */
+    public String getRoundMode() {
+        return roundMode;
+    }
+
+    public AttendanceSite setRoundMode(String roundMode) {
+        this.roundMode = roundMode;
+        return this;
+    }
+
+    /**
+     * Las tolerancias y el redondeo que aplican ahí: los suyos, si no los de la empresa.
+     */
+    public AttendanceSiteCalculationRules getCalculationRules() {
+        return calculationRules;
+    }
+
+    public AttendanceSite setCalculationRules(AttendanceSiteCalculationRules calculationRules) {
+        this.calculationRules = calculationRules;
         return this;
     }
 

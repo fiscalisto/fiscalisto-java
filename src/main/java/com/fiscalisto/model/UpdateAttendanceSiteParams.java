@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * UpdateAttendanceSiteParams: los campos de «Actualizar un lugar de asistencia».
@@ -54,16 +55,76 @@ public class UpdateAttendanceSiteParams {
     private Long radiusM;
 
     /**
-     * true (por omisión): pide la ubicación al marcar por teléfono.
+     * false: no pide la ubicación al marcar por teléfono (location_policy off en este lugar); true la vuelve a pedir. Mejor use location_policy.
      */
     @JsonProperty("ask_location")
     private Boolean askLocation;
 
     /**
-     * true (por omisión): el checador del lugar pide el PIN de cada persona.
+     * false quita el NIP de las formas de checar de este lugar; true lo agrega. Mejor use methods.
      */
     @JsonProperty("kiosk_pin")
     private Boolean kioskPin;
+
+    /**
+     * Sus propias formas de checar (kiosk_qr, printed_qr, kiosk_pin, remote); null: las de la empresa.
+     */
+    @JsonProperty("methods")
+    private List<String> methods;
+
+    /**
+     * Su propia regla de ubicación (off, flag, block); null: la de la empresa.
+     * <p>
+     * Valores: off, flag, block.
+     */
+    @JsonProperty("location_policy")
+    private String locationPolicy;
+
+    /**
+     * Su propia foto al checar (off, optional, required); null: la de la empresa. Pedir foto necesita el aviso de privacidad aceptado.
+     * <p>
+     * Valores: off, optional, required.
+     */
+    @JsonProperty("photo_policy")
+    private String photoPolicy;
+
+    /**
+     * Sus propias horas para aceptar una marca sin conexión (0 a 168); null: las de la empresa.
+     */
+    @JsonProperty("offline_hours")
+    private Long offlineHours;
+
+    /**
+     * Su propia tolerancia de retardo (0 a 60); null: la de la empresa.
+     */
+    @JsonProperty("tolerance_minutes")
+    private Long toleranceMinutes;
+
+    /**
+     * Su propia tolerancia de horas extra (0 a 60); null: la de la empresa.
+     */
+    @JsonProperty("overtime_tolerance_minutes")
+    private Long overtimeToleranceMinutes;
+
+    /**
+     * Su propia tolerancia de salida anticipada (0 a 60); null: la de la empresa.
+     */
+    @JsonProperty("early_leave_tolerance_minutes")
+    private Long earlyLeaveToleranceMinutes;
+
+    /**
+     * Su propio redondeo de marcas (0, 5, 10 o 15); null: el de la empresa.
+     */
+    @JsonProperty("round_minutes")
+    private Long roundMinutes;
+
+    /**
+     * Su propia dirección del redondeo (nearest, company, employee); null: la de la empresa. Aviso: redondear a favor de la empresa (company) puede quitarle al trabajador tiempo que sí trabajó; consúltelo con su abogado laboral.
+     * <p>
+     * Valores: nearest, company, employee.
+     */
+    @JsonProperty("round_mode")
+    private String roundMode;
 
     /**
      * true lo archiva (su checador deja de funcionar); false lo regresa.
@@ -161,7 +222,7 @@ public class UpdateAttendanceSiteParams {
     }
 
     /**
-     * true (por omisión): pide la ubicación al marcar por teléfono.
+     * false: no pide la ubicación al marcar por teléfono (location_policy off en este lugar); true la vuelve a pedir. Mejor use location_policy.
      */
     public Boolean getAskLocation() {
         return askLocation;
@@ -173,7 +234,7 @@ public class UpdateAttendanceSiteParams {
     }
 
     /**
-     * true (por omisión): el checador del lugar pide el PIN de cada persona.
+     * false quita el NIP de las formas de checar de este lugar; true lo agrega. Mejor use methods.
      */
     public Boolean getKioskPin() {
         return kioskPin;
@@ -181,6 +242,145 @@ public class UpdateAttendanceSiteParams {
 
     public UpdateAttendanceSiteParams setKioskPin(Boolean kioskPin) {
         this.kioskPin = kioskPin;
+        return this;
+    }
+
+    /**
+     * Sus propias formas de checar (kiosk_qr, printed_qr, kiosk_pin, remote); null: las de la empresa.
+     */
+    public List<String> getMethods() {
+        return methods;
+    }
+
+    public UpdateAttendanceSiteParams setMethods(List<String> methods) {
+        this.methods = methods;
+        return this;
+    }
+
+    /**
+     * Su propia regla de ubicación (off, flag, block); null: la de la empresa.
+     * <p>
+     * Valores: off, flag, block.
+     */
+    public String getLocationPolicy() {
+        return locationPolicy;
+    }
+
+    public UpdateAttendanceSiteParams setLocationPolicy(String locationPolicy) {
+        this.locationPolicy = locationPolicy;
+        return this;
+    }
+
+    /**
+     * Su propia foto al checar (off, optional, required); null: la de la empresa. Pedir foto necesita el aviso de privacidad aceptado.
+     * <p>
+     * Valores: off, optional, required.
+     */
+    public String getPhotoPolicy() {
+        return photoPolicy;
+    }
+
+    public UpdateAttendanceSiteParams setPhotoPolicy(String photoPolicy) {
+        this.photoPolicy = photoPolicy;
+        return this;
+    }
+
+    /**
+     * Sus propias horas para aceptar una marca sin conexión (0 a 168); null: las de la empresa.
+     */
+    public Long getOfflineHours() {
+        return offlineHours;
+    }
+
+    public UpdateAttendanceSiteParams setOfflineHours(Long offlineHours) {
+        this.offlineHours = offlineHours;
+        return this;
+    }
+
+    @JsonIgnore
+    public UpdateAttendanceSiteParams setOfflineHours(long offlineHours) {
+        return setOfflineHours(Long.valueOf(offlineHours));
+    }
+
+    /**
+     * Su propia tolerancia de retardo (0 a 60); null: la de la empresa.
+     */
+    public Long getToleranceMinutes() {
+        return toleranceMinutes;
+    }
+
+    public UpdateAttendanceSiteParams setToleranceMinutes(Long toleranceMinutes) {
+        this.toleranceMinutes = toleranceMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public UpdateAttendanceSiteParams setToleranceMinutes(long toleranceMinutes) {
+        return setToleranceMinutes(Long.valueOf(toleranceMinutes));
+    }
+
+    /**
+     * Su propia tolerancia de horas extra (0 a 60); null: la de la empresa.
+     */
+    public Long getOvertimeToleranceMinutes() {
+        return overtimeToleranceMinutes;
+    }
+
+    public UpdateAttendanceSiteParams setOvertimeToleranceMinutes(Long overtimeToleranceMinutes) {
+        this.overtimeToleranceMinutes = overtimeToleranceMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public UpdateAttendanceSiteParams setOvertimeToleranceMinutes(long overtimeToleranceMinutes) {
+        return setOvertimeToleranceMinutes(Long.valueOf(overtimeToleranceMinutes));
+    }
+
+    /**
+     * Su propia tolerancia de salida anticipada (0 a 60); null: la de la empresa.
+     */
+    public Long getEarlyLeaveToleranceMinutes() {
+        return earlyLeaveToleranceMinutes;
+    }
+
+    public UpdateAttendanceSiteParams setEarlyLeaveToleranceMinutes(Long earlyLeaveToleranceMinutes) {
+        this.earlyLeaveToleranceMinutes = earlyLeaveToleranceMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public UpdateAttendanceSiteParams setEarlyLeaveToleranceMinutes(long earlyLeaveToleranceMinutes) {
+        return setEarlyLeaveToleranceMinutes(Long.valueOf(earlyLeaveToleranceMinutes));
+    }
+
+    /**
+     * Su propio redondeo de marcas (0, 5, 10 o 15); null: el de la empresa.
+     */
+    public Long getRoundMinutes() {
+        return roundMinutes;
+    }
+
+    public UpdateAttendanceSiteParams setRoundMinutes(Long roundMinutes) {
+        this.roundMinutes = roundMinutes;
+        return this;
+    }
+
+    @JsonIgnore
+    public UpdateAttendanceSiteParams setRoundMinutes(long roundMinutes) {
+        return setRoundMinutes(Long.valueOf(roundMinutes));
+    }
+
+    /**
+     * Su propia dirección del redondeo (nearest, company, employee); null: la de la empresa. Aviso: redondear a favor de la empresa (company) puede quitarle al trabajador tiempo que sí trabajó; consúltelo con su abogado laboral.
+     * <p>
+     * Valores: nearest, company, employee.
+     */
+    public String getRoundMode() {
+        return roundMode;
+    }
+
+    public UpdateAttendanceSiteParams setRoundMode(String roundMode) {
+        this.roundMode = roundMode;
         return this;
     }
 
