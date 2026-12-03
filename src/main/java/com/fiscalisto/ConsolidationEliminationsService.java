@@ -4,6 +4,7 @@ package com.fiscalisto;
 
 import com.fiscalisto.model.ConsolidationElimination;
 import com.fiscalisto.model.ConsolidationEliminationList;
+import com.fiscalisto.model.CopyConsolidationEliminationsParams;
 import com.fiscalisto.model.CreateConsolidationEliminationParams;
 import com.fiscalisto.model.Deleted;
 import com.fiscalisto.model.ListConsolidationEliminationsParams;
@@ -51,6 +52,23 @@ public final class ConsolidationEliminationsService {
 
     public ConsolidationElimination create(CreateConsolidationEliminationParams params) {
         return create(params, null);
+    }
+
+    /**
+     * Copiar las eliminaciones del mes anterior
+     * <p>
+     * Copia a month las eliminaciones del mes anterior, como «Copiar del mes anterior» en Consolidación; contesta la lista copiada. Un mes que ya tiene eliminaciones, o un mes anterior sin ellas, contesta parameter_invalid en month. Son de toda la empresa: una llave limitada a algunos emisores contesta issuer_not_allowed.
+     * <p>
+     * POST /v1/accounting/consolidation_eliminations/copy
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/copy-consolidation-eliminations
+     */
+    public ConsolidationEliminationList copy(CopyConsolidationEliminationsParams params, RequestOptions options) {
+        return api.request("POST", "/v1/accounting/consolidation_eliminations/copy", params, null, true, ConsolidationEliminationList.class, options);
+    }
+
+    public ConsolidationEliminationList copy(CopyConsolidationEliminationsParams params) {
+        return copy(params, null);
     }
 
     /**

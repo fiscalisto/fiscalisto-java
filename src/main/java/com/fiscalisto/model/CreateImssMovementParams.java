@@ -56,6 +56,12 @@ public class CreateImssMovementParams {
     private String exitReason;
 
     /**
+     * Registro patronal ante el IMSS (11 caracteres). Si se omite, usa el asignado al empleado o el principal del emisor.
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
      * El empleado (emp_…).
      * <p>
      * Obligatorio.
@@ -127,6 +133,18 @@ public class CreateImssMovementParams {
 
     public CreateImssMovementParams setExitReason(String exitReason) {
         this.exitReason = exitReason;
+        return this;
+    }
+
+    /**
+     * Registro patronal ante el IMSS (11 caracteres). Si se omite, usa el asignado al empleado o el principal del emisor.
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public CreateImssMovementParams setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
         return this;
     }
 }

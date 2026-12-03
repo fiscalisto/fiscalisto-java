@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fiscalisto.StringOr;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -105,6 +106,12 @@ public class Issuer {
      */
     @JsonProperty("employer_registration")
     private String employerRegistration;
+
+    /**
+     * Catálogo de registros patronales del emisor ante el IMSS (uno o varios por RFC).
+     */
+    @JsonProperty("employer_registrations")
+    private List<IssuerEmployerRegistration> employerRegistrations;
 
     /**
      * CURP, 18 caracteres.
@@ -325,6 +332,18 @@ public class Issuer {
 
     public Issuer setEmployerRegistration(String employerRegistration) {
         this.employerRegistration = employerRegistration;
+        return this;
+    }
+
+    /**
+     * Catálogo de registros patronales del emisor ante el IMSS (uno o varios por RFC).
+     */
+    public List<IssuerEmployerRegistration> getEmployerRegistrations() {
+        return employerRegistrations;
+    }
+
+    public Issuer setEmployerRegistrations(List<IssuerEmployerRegistration> employerRegistrations) {
+        this.employerRegistrations = employerRegistrations;
         return this;
     }
 

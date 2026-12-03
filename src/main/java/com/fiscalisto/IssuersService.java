@@ -5,6 +5,7 @@ package com.fiscalisto;
 import com.fiscalisto.model.ComplianceOpinion;
 import com.fiscalisto.model.CreateIssuerOnboardingLinkParams;
 import com.fiscalisto.model.CreateIssuerParams;
+import com.fiscalisto.model.InvoiceNumbering;
 import com.fiscalisto.model.Issuer;
 import com.fiscalisto.model.IssuerBranding;
 import com.fiscalisto.model.IssuerOnboardingLink;
@@ -13,6 +14,7 @@ import com.fiscalisto.model.SatRefresh;
 import com.fiscalisto.model.SelfInvoicing;
 import com.fiscalisto.model.SignEfirmaParams;
 import com.fiscalisto.model.TaxStatusCertificate;
+import com.fiscalisto.model.UpdateInvoiceNumberingParams;
 import com.fiscalisto.model.UpdateIssuerBrandingParams;
 import com.fiscalisto.model.UpdateIssuerParams;
 import com.fiscalisto.model.UpdateSelfInvoicingParams;
@@ -396,6 +398,40 @@ public final class IssuersService {
 
     public SatRefresh refreshSatMailbox(String id) {
         return refreshSatMailbox(id, null);
+    }
+
+    /**
+     * Ver las series y folios de un emisor
+     * <p>
+     * Como Ajustes › Series y folios: la serie predeterminada de cada tipo de CFDI y, de cada serie en uso, su tipo, su siguiente folio y el más alto ya emitido.
+     * <p>
+     * GET /v1/issuers/{id}/numbering
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/emisores/get-invoice-numbering
+     */
+    public InvoiceNumbering getNumbering(String id, RequestOptions options) {
+        return api.request("GET", "/v1/issuers/" + ApiClient.encode(id) + "/numbering", null, null, false, InvoiceNumbering.class, options);
+    }
+
+    public InvoiceNumbering getNumbering(String id) {
+        return getNumbering(id, null);
+    }
+
+    /**
+     * Cambiar una serie y su folio
+     * <p>
+     * El siguiente folio de una serie (mayor que el último emitido en ella; una serie nueva empieza ahí), el tipo de CFDI para el que es y si es la predeterminada de un tipo. Un valor que no se puede contesta 400 numbering_invalid con el motivo.
+     * <p>
+     * POST /v1/issuers/{id}/numbering
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/emisores/update-invoice-numbering
+     */
+    public InvoiceNumbering updateNumbering(String id, UpdateInvoiceNumberingParams params, RequestOptions options) {
+        return api.request("POST", "/v1/issuers/" + ApiClient.encode(id) + "/numbering", params, null, true, InvoiceNumbering.class, options);
+    }
+
+    public InvoiceNumbering updateNumbering(String id, UpdateInvoiceNumberingParams params) {
+        return updateNumbering(id, params, null);
     }
 
     /**

@@ -44,6 +44,12 @@ public class UpdateImssMovementParams {
     private String exitReason;
 
     /**
+     * Registro patronal ante el IMSS (11 caracteres). Si se omite, usa el asignado al empleado o el principal del emisor.
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
      * alta (o reingreso): tipo 08; modificacion: cambio de salario, tipo 07; baja: tipo 02.
      * <p>
      * Valores: alta, reingreso, modificacion, baja.
@@ -97,6 +103,18 @@ public class UpdateImssMovementParams {
 
     public UpdateImssMovementParams setExitReason(String exitReason) {
         this.exitReason = exitReason;
+        return this;
+    }
+
+    /**
+     * Registro patronal ante el IMSS (11 caracteres). Si se omite, usa el asignado al empleado o el principal del emisor.
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public UpdateImssMovementParams setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
         return this;
     }
 }

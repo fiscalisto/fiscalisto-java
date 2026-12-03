@@ -4,10 +4,12 @@ package com.fiscalisto;
 
 import com.fiscalisto.model.CreateCustomerParams;
 import com.fiscalisto.model.Customer;
+import com.fiscalisto.model.CustomerCollection;
 import com.fiscalisto.model.CustomerPaymentBehavior;
 import com.fiscalisto.model.Deleted;
 import com.fiscalisto.model.ListCustomersParams;
 import com.fiscalisto.model.SearchCustomersParams;
+import com.fiscalisto.model.UpdateCustomerCollectionParams;
 import com.fiscalisto.model.UpdateCustomerParams;
 
 /**
@@ -35,6 +37,44 @@ public final class CustomersService {
 
     public CustomerPaymentBehavior paymentBehavior(String id) {
         return paymentBehavior(id, null);
+    }
+
+    /**
+     * Ver la cobranza de un cliente
+     * <p>
+     * Si la cobranza automática le recuerda lo que debe, si está en pausa, sus días de crédito y cómo puede pagar en línea, como en su ficha en Clientes.
+     * <p>
+     * GET /v1/customers/{id}/collection
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/cuentas-por-cobrar/get-customer-collection
+     */
+    public CustomerCollection getCollection(String id, RequestOptions options) {
+        return api.request("GET", "/v1/customers/" + ApiClient.encode(id) + "/collection", null, null, false, CustomerCollection.class, options);
+    }
+
+    public CustomerCollection getCollection(String id) {
+        return getCollection(id, null);
+    }
+
+    /**
+     * Pausar o quitar los recordatorios de un cliente
+     * <p>
+     * reminders off: nunca se le recuerda; paused_until: sin recordatorios hasta ese día; online_payments: su cobro en línea. Lo que no mande se queda como está. En una empresa, lo cambia la persona que creó la llave si puede editar clientes (clientes:editar); online_payments, solo quien administra las cuentas (empresa:cuentas) y trabaja con todos sus RFC.
+     * <p>
+     * POST /v1/customers/{id}/collection
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/cuentas-por-cobrar/update-customer-collection
+     */
+    public CustomerCollection updateCollection(String id, UpdateCustomerCollectionParams params, RequestOptions options) {
+        return api.request("POST", "/v1/customers/" + ApiClient.encode(id) + "/collection", params, null, true, CustomerCollection.class, options);
+    }
+
+    public CustomerCollection updateCollection(String id, UpdateCustomerCollectionParams params) {
+        return updateCollection(id, params, null);
+    }
+
+    public CustomerCollection updateCollection(String id) {
+        return updateCollection(id, null, null);
     }
 
     /**

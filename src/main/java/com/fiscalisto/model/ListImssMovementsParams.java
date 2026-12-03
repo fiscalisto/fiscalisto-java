@@ -40,6 +40,12 @@ public class ListImssMovementsParams {
     private String status;
 
     /**
+     * Filtrar por registro patronal ante el IMSS (11 caracteres).
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
      * Cuántos por página, de 1 a 100. Por omisión 10.
      */
     public Long getLimit() {
@@ -91,6 +97,18 @@ public class ListImssMovementsParams {
 
     public ListImssMovementsParams setStatus(String status) {
         this.status = status;
+        return this;
+    }
+
+    /**
+     * Filtrar por registro patronal ante el IMSS (11 caracteres).
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public ListImssMovementsParams setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
         return this;
     }
 }

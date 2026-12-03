@@ -26,6 +26,12 @@ public class ImssFilesFile {
     private String description;
 
     /**
+     * Registro patronal de los movimientos incluidos en el archivo.
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
      * Cuántos movimientos lleva.
      */
     @JsonProperty("count")
@@ -64,6 +70,18 @@ public class ImssFilesFile {
 
     public ImssFilesFile setDescription(String description) {
         this.description = description;
+        return this;
+    }
+
+    /**
+     * Registro patronal de los movimientos incluidos en el archivo.
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public ImssFilesFile setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
         return this;
     }
 

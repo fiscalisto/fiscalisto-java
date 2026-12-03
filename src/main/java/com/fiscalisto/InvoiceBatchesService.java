@@ -83,4 +83,21 @@ public final class InvoiceBatchesService {
     public InvoiceBatch get(String id) {
         return get(id, null);
     }
+
+    /**
+     * Timbrar lo que falta de un lote
+     * <p>
+     * Como «Timbrar las que faltan» en Facturar en lote: vuelve a timbrar en segundo plano las facturas del lote que fallaron o quedaron como borrador (cada una manda invoice.stamped o invoice.failed). Contesta el lote, ya timbrando (status processing). Uno que se está timbrando o sin facturas por timbrar contesta 409 batch_not_retryable. En pruebas cuentan contra las del día, como al crearlo.
+     * <p>
+     * POST /v1/invoice_batches/{id}/retry
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/lotes/retry-invoice-batch
+     */
+    public InvoiceBatch retry(String id, RequestOptions options) {
+        return api.request("POST", "/v1/invoice_batches/" + ApiClient.encode(id) + "/retry", null, null, true, InvoiceBatch.class, options);
+    }
+
+    public InvoiceBatch retry(String id) {
+        return retry(id, null);
+    }
 }

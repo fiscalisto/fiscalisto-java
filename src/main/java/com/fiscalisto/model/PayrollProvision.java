@@ -83,6 +83,12 @@ public class PayrollProvision {
     private List<PayrollProvisionPayrollTaxState> payrollTaxStates;
 
     /**
+     * Desglose por registro patronal con su prima de riesgo, trabajadores y cuotas patronales.
+     */
+    @JsonProperty("registrations")
+    private List<PayrollProvisionRegistration> registrations;
+
+    /**
      * La póliza de provisión (mje_…) si ya se registró, o null. Es una póliza a mano de tipo adjustment.
      */
     @JsonProperty("manual_entry")
@@ -222,6 +228,18 @@ public class PayrollProvision {
 
     public PayrollProvision setPayrollTaxStates(List<PayrollProvisionPayrollTaxState> payrollTaxStates) {
         this.payrollTaxStates = payrollTaxStates;
+        return this;
+    }
+
+    /**
+     * Desglose por registro patronal con su prima de riesgo, trabajadores y cuotas patronales.
+     */
+    public List<PayrollProvisionRegistration> getRegistrations() {
+        return registrations;
+    }
+
+    public PayrollProvision setRegistrations(List<PayrollProvisionRegistration> registrations) {
+        this.registrations = registrations;
         return this;
     }
 

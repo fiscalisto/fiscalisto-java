@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -37,6 +38,12 @@ public class UpdateIssuerParams {
      */
     @JsonProperty("employer_registration")
     private String employerRegistration;
+
+    /**
+     * Catálogo de registros patronales del emisor ante el IMSS (uno o varios por RFC).
+     */
+    @JsonProperty("employer_registrations")
+    private List<UpdateIssuerParamsEmployerRegistration> employerRegistrations;
 
     /**
      * CURP, 18 caracteres.
@@ -101,6 +108,18 @@ public class UpdateIssuerParams {
 
     public UpdateIssuerParams setEmployerRegistration(String employerRegistration) {
         this.employerRegistration = employerRegistration;
+        return this;
+    }
+
+    /**
+     * Catálogo de registros patronales del emisor ante el IMSS (uno o varios por RFC).
+     */
+    public List<UpdateIssuerParamsEmployerRegistration> getEmployerRegistrations() {
+        return employerRegistrations;
+    }
+
+    public UpdateIssuerParams setEmployerRegistrations(List<UpdateIssuerParamsEmployerRegistration> employerRegistrations) {
+        this.employerRegistrations = employerRegistrations;
         return this;
     }
 

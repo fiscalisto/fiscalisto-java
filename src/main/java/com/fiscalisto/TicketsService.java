@@ -3,6 +3,7 @@
 package com.fiscalisto;
 
 import com.fiscalisto.model.CreateTicketParams;
+import com.fiscalisto.model.InvoiceTicketParams;
 import com.fiscalisto.model.ListTicketsParams;
 import com.fiscalisto.model.Ticket;
 
@@ -99,5 +100,22 @@ public final class TicketsService {
 
     public Ticket cancel(String id) {
         return cancel(id, null);
+    }
+
+    /**
+     * Facturar un ticket a un cliente
+     * <p>
+     * Como «Facturar a un cliente» en la app: timbra la factura del ticket (o de lo que queda por facturar) con los datos fiscales que el cliente le mandó, como la haría el portal, también si ya pasó su plazo (mientras la factura global no lo haya tomado). En una empresa la llave factura como la persona que la creó: necesita sus permisos de tickets y de timbrar, y su límite de aprobación. Responde el ticket, con su factura en `invoice`.
+     * <p>
+     * POST /v1/tickets/{id}/invoice
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/autofactura/invoice-ticket
+     */
+    public Ticket invoice(String id, InvoiceTicketParams params, RequestOptions options) {
+        return api.request("POST", "/v1/tickets/" + ApiClient.encode(id) + "/invoice", params, null, true, Ticket.class, options);
+    }
+
+    public Ticket invoice(String id, InvoiceTicketParams params) {
+        return invoice(id, params, null);
     }
 }

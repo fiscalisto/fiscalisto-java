@@ -48,6 +48,12 @@ public class CreatePayoutParams {
     private String exchangeRate;
 
     /**
+     * Un tipo de cambio acordado con el proveedor, por moneda (pesos por 1: {"USD": 18.2}): todas las facturas de este pago en esa moneda se pagan a él y salen por esos pesos aunque el oficial se mueva. Debe estar dentro de la tolerancia de Configurar pagos. Por omisión, el oficial de hoy.
+     */
+    @JsonProperty("agreed_exchange_rates")
+    private Map<String, Object> agreedExchangeRates;
+
+    /**
      * Las facturas recibidas a pagar (hasta 500). Las de un mismo proveedor van en una sola transferencia a su cuenta aprobada. Mande invoices, payments o las dos.
      */
     @JsonProperty("invoices")
@@ -124,6 +130,18 @@ public class CreatePayoutParams {
 
     public CreatePayoutParams setExchangeRate(String exchangeRate) {
         this.exchangeRate = exchangeRate;
+        return this;
+    }
+
+    /**
+     * Un tipo de cambio acordado con el proveedor, por moneda (pesos por 1: {"USD": 18.2}): todas las facturas de este pago en esa moneda se pagan a él y salen por esos pesos aunque el oficial se mueva. Debe estar dentro de la tolerancia de Configurar pagos. Por omisión, el oficial de hoy.
+     */
+    public Map<String, Object> getAgreedExchangeRates() {
+        return agreedExchangeRates;
+    }
+
+    public CreatePayoutParams setAgreedExchangeRates(Map<String, Object> agreedExchangeRates) {
+        this.agreedExchangeRates = agreedExchangeRates;
         return this;
     }
 

@@ -225,6 +225,24 @@ public class UpdateEmployeeParams {
     private String exitReason;
 
     /**
+     * Registro patronal del IMSS al que pertenece el empleado (11 caracteres). Si se omite o es null, usa el registro patronal principal del emisor.
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
+     * Fecha del traspaso de registro patronal (AAAA-MM-DD) cuando cambia employer_registration: el reingreso lleva esta fecha y la baja el día anterior.
+     */
+    @JsonProperty("transfer_date")
+    private String transferDate;
+
+    /**
+     * true (por omisión) registra automáticamente la baja en el registro anterior y el reingreso en el nuevo al cambiar employer_registration; false actualiza solo la ficha sin generar movimientos IMSS.
+     */
+    @JsonProperty("record_transfer_movements")
+    private Boolean recordTransferMovements;
+
+    /**
      * Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks.
      */
     @JsonProperty("metadata")
@@ -663,6 +681,42 @@ public class UpdateEmployeeParams {
 
     public UpdateEmployeeParams setExitReason(String exitReason) {
         this.exitReason = exitReason;
+        return this;
+    }
+
+    /**
+     * Registro patronal del IMSS al que pertenece el empleado (11 caracteres). Si se omite o es null, usa el registro patronal principal del emisor.
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public UpdateEmployeeParams setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
+        return this;
+    }
+
+    /**
+     * Fecha del traspaso de registro patronal (AAAA-MM-DD) cuando cambia employer_registration: el reingreso lleva esta fecha y la baja el día anterior.
+     */
+    public String getTransferDate() {
+        return transferDate;
+    }
+
+    public UpdateEmployeeParams setTransferDate(String transferDate) {
+        this.transferDate = transferDate;
+        return this;
+    }
+
+    /**
+     * true (por omisión) registra automáticamente la baja en el registro anterior y el reingreso en el nuevo al cambiar employer_registration; false actualiza solo la ficha sin generar movimientos IMSS.
+     */
+    public Boolean getRecordTransferMovements() {
+        return recordTransferMovements;
+    }
+
+    public UpdateEmployeeParams setRecordTransferMovements(Boolean recordTransferMovements) {
+        this.recordTransferMovements = recordTransferMovements;
         return this;
     }
 

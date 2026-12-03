@@ -251,6 +251,12 @@ public class CreateEmployeeParams {
     private String exitReason;
 
     /**
+     * Registro patronal del IMSS al que pertenece el empleado (11 caracteres). Si se omite o es null, usa el registro patronal principal del emisor.
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
      * Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks.
      */
     @JsonProperty("metadata")
@@ -721,6 +727,18 @@ public class CreateEmployeeParams {
 
     public CreateEmployeeParams setExitReason(String exitReason) {
         this.exitReason = exitReason;
+        return this;
+    }
+
+    /**
+     * Registro patronal del IMSS al que pertenece el empleado (11 caracteres). Si se omite o es null, usa el registro patronal principal del emisor.
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public CreateEmployeeParams setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
         return this;
     }
 

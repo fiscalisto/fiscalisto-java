@@ -7,6 +7,8 @@ import com.fiscalisto.model.Deleted;
 import com.fiscalisto.model.Invoice;
 import com.fiscalisto.model.ListRecurringInvoicesParams;
 import com.fiscalisto.model.RecurringInvoice;
+import com.fiscalisto.model.RecurringInvoiceInpc;
+import com.fiscalisto.model.UpdateRecurringInvoiceInpcParams;
 import com.fiscalisto.model.UpdateRecurringInvoiceParams;
 
 /**
@@ -157,5 +159,60 @@ public final class RecurringInvoicesService {
 
     public Invoice run(String id) {
         return run(id, null);
+    }
+
+    /**
+     * Ver su actualización por INPC
+     * <p>
+     * Si su precio sube cada año lo que subió el INPC (una renta, una iguala): en qué mes, desde qué INPC base, con qué tope y mínimo, y si se aplica solo o espera a que lo decida.
+     * <p>
+     * GET /v1/recurring_invoices/{id}/inpc
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/facturas-recurrentes/get-recurring-invoice-inpc
+     */
+    public RecurringInvoiceInpc getInpc(String id, RequestOptions options) {
+        return api.request("GET", "/v1/recurring_invoices/" + ApiClient.encode(id) + "/inpc", null, null, false, RecurringInvoiceInpc.class, options);
+    }
+
+    public RecurringInvoiceInpc getInpc(String id) {
+        return getInpc(id, null);
+    }
+
+    /**
+     * Actualizar con el INPC cada año
+     * <p>
+     * Como «Actualizar con el INPC cada año» en la app: cada año, en month, su precio sube lo que subió el INPC desde base_period. La primera vez month y base_period son obligatorios; después, lo que no mande se queda como está. Con apply propose, el ajuste espera en GET /v1/inpc_adjustments. En una empresa, lo cambia la persona que creó la llave si puede cambiar precios (productos:editar); apply auto en una recurrente que se timbra sola pide además que esa persona pueda timbrarla sin aprobación.
+     * <p>
+     * POST /v1/recurring_invoices/{id}/inpc
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/facturas-recurrentes/update-recurring-invoice-inpc
+     */
+    public RecurringInvoiceInpc updateInpc(String id, UpdateRecurringInvoiceInpcParams params, RequestOptions options) {
+        return api.request("POST", "/v1/recurring_invoices/" + ApiClient.encode(id) + "/inpc", params, null, true, RecurringInvoiceInpc.class, options);
+    }
+
+    public RecurringInvoiceInpc updateInpc(String id, UpdateRecurringInvoiceInpcParams params) {
+        return updateInpc(id, params, null);
+    }
+
+    public RecurringInvoiceInpc updateInpc(String id) {
+        return updateInpc(id, null, null);
+    }
+
+    /**
+     * Dejar de actualizar con el INPC
+     * <p>
+     * Su precio ya no sube con el INPC; un ajuste por decidir se va con ella. Contesta cómo queda (enabled false).
+     * <p>
+     * DELETE /v1/recurring_invoices/{id}/inpc
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/facturas-recurrentes/delete-recurring-invoice-inpc
+     */
+    public RecurringInvoiceInpc deleteInpc(String id, RequestOptions options) {
+        return api.request("DELETE", "/v1/recurring_invoices/" + ApiClient.encode(id) + "/inpc", null, null, false, RecurringInvoiceInpc.class, options);
+    }
+
+    public RecurringInvoiceInpc deleteInpc(String id) {
+        return deleteInpc(id, null);
     }
 }

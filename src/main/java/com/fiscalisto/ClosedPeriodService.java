@@ -3,6 +3,8 @@
 package com.fiscalisto;
 
 import com.fiscalisto.model.ClosedPeriod;
+import com.fiscalisto.model.ClosedPeriodChanges;
+import com.fiscalisto.model.GetClosedPeriodChangesParams;
 import com.fiscalisto.model.GetClosedPeriodParams;
 import com.fiscalisto.model.SetClosedPeriodParams;
 
@@ -52,5 +54,22 @@ public final class ClosedPeriodService {
 
     public ClosedPeriod set(SetClosedPeriodParams params) {
         return set(params, null);
+    }
+
+    /**
+     * Ver qué cambió en un mes cerrado
+     * <p>
+     * Las cuentas cuyos cargos, abonos o saldo final ya no son los de cuando se cerró el mes, y los CFDI del mes que llegaron o se cancelaron después (lo que probablemente lo cambió), como avisa Cierre del mes. changed es false si el mes no está cerrado, se cerró antes de que se guardaran sus saldos o nada cambió.
+     * <p>
+     * GET /v1/accounting/closed_period/changes
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/get-closed-period-changes
+     */
+    public ClosedPeriodChanges changes(GetClosedPeriodChangesParams params, RequestOptions options) {
+        return api.request("GET", "/v1/accounting/closed_period/changes", null, params, false, ClosedPeriodChanges.class, options);
+    }
+
+    public ClosedPeriodChanges changes(GetClosedPeriodChangesParams params) {
+        return changes(params, null);
     }
 }

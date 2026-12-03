@@ -34,6 +34,12 @@ public class ListEmployeesParams {
     private String issuer;
 
     /**
+     * Filtrar por registro patronal ante el IMSS (11 caracteres).
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
      * Creados desde, incluido. Una fecha ISO 8601: un día (2026-10-01) es ese día en hora de la Ciudad de México; con hora (2026-10-01T09:00:00-06:00), ese segundo.
      */
     @JsonProperty("created[gte]")
@@ -101,6 +107,18 @@ public class ListEmployeesParams {
 
     public ListEmployeesParams setIssuer(String issuer) {
         this.issuer = issuer;
+        return this;
+    }
+
+    /**
+     * Filtrar por registro patronal ante el IMSS (11 caracteres).
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public ListEmployeesParams setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
         return this;
     }
 

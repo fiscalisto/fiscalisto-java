@@ -3,12 +3,16 @@
 package com.fiscalisto;
 
 import com.fiscalisto.model.CashFlow;
+import com.fiscalisto.model.CloseStep;
 import com.fiscalisto.model.ComparativeStatements;
 import com.fiscalisto.model.ConsolidatedStatements;
 import com.fiscalisto.model.CreateLedgerAccountParams;
 import com.fiscalisto.model.CrossCheckCfdi;
 import com.fiscalisto.model.CrossChecks;
+import com.fiscalisto.model.DeleteLedgerAccountParams;
+import com.fiscalisto.model.Deleted;
 import com.fiscalisto.model.Diot;
+import com.fiscalisto.model.ElectronicAccountingReceipts;
 import com.fiscalisto.model.EquityChanges;
 import com.fiscalisto.model.FinancialRatios;
 import com.fiscalisto.model.FinancialStatements;
@@ -22,21 +26,28 @@ import com.fiscalisto.model.GetCrossChecksParams;
 import com.fiscalisto.model.GetDiotFileParams;
 import com.fiscalisto.model.GetDiotParams;
 import com.fiscalisto.model.GetElectronicAccountingParams;
+import com.fiscalisto.model.GetElectronicAccountingReceiptsParams;
 import com.fiscalisto.model.GetEquityChangesParams;
 import com.fiscalisto.model.GetFinancialRatiosParams;
 import com.fiscalisto.model.GetFinancialStatementsParams;
 import com.fiscalisto.model.GetGeneralLedgerParams;
 import com.fiscalisto.model.GetIepsCustomersFileParams;
 import com.fiscalisto.model.GetIepsCustomersParams;
+import com.fiscalisto.model.GetTaxDeadlinesParams;
 import com.fiscalisto.model.GetTrialBalanceParams;
 import com.fiscalisto.model.GetVatRefundParams;
 import com.fiscalisto.model.IepsCustomers;
+import com.fiscalisto.model.IncomeUpTo4m;
 import com.fiscalisto.model.JournalEntry;
 import com.fiscalisto.model.LedgerAccount;
 import com.fiscalisto.model.LedgerAccountList;
 import com.fiscalisto.model.ListJournalEntriesParams;
 import com.fiscalisto.model.ListLedgerAccountsParams;
+import com.fiscalisto.model.SetCloseStepParams;
+import com.fiscalisto.model.SetIncomeUpTo4mParams;
+import com.fiscalisto.model.TaxDeadlines;
 import com.fiscalisto.model.TrialBalance;
+import com.fiscalisto.model.UpdateLedgerAccountParams;
 import com.fiscalisto.model.VatRefund;
 
 /**
@@ -237,6 +248,61 @@ public final class AccountingService {
     }
 
     /**
+     * Ver el calendario fiscal
+     * <p>
+     * Las obligaciones del RFC del emisor (pagos provisionales, DIOT, contabilidad electrónica, declaración anual…) de hace 60 días a 120 adelante, con su fecha límite, los días hábiles que faltan y si ya se presentó: según el SAT (declaraciones y envíos leídos con la e.firma) o marcada por una persona. Persona física: la pregunta de la regla 2.8.1.17 de cada año. Como Calendario fiscal en la app.
+     * <p>
+     * GET /v1/accounting/deadlines
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/get-tax-deadlines
+     */
+    public TaxDeadlines deadlines(GetTaxDeadlinesParams params, RequestOptions options) {
+        return api.request("GET", "/v1/accounting/deadlines", null, params, false, TaxDeadlines.class, options);
+    }
+
+    public TaxDeadlines deadlines(GetTaxDeadlinesParams params) {
+        return deadlines(params, null);
+    }
+
+    public TaxDeadlines deadlines() {
+        return deadlines(null, null);
+    }
+
+    /**
+     * Marcar un paso del cierre o una obligación
+     * <p>
+     * Marca como hecho (o desmarca) un paso del Cierre del mes o una obligación del calendario fiscal (su step en GET /v1/accounting/deadlines), como en la app. Es la palabra de quien lo marca: lo que el SAT muestra presentado cuenta aunque no se marque.
+     * <p>
+     * POST /v1/accounting/close_steps
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/set-close-step
+     */
+    public CloseStep setCloseStep(SetCloseStepParams params, RequestOptions options) {
+        return api.request("POST", "/v1/accounting/close_steps", params, null, true, CloseStep.class, options);
+    }
+
+    public CloseStep setCloseStep(SetCloseStepParams params) {
+        return setCloseStep(params, null);
+    }
+
+    /**
+     * Contestar si los ingresos de un año pasaron de $4 millones
+     * <p>
+     * Persona física con actividad empresarial, arrendamiento o plataformas: si sus ingresos de income_year no pasaron de $4,000,000, no presenta la DIOT ni la contabilidad electrónica del año siguiente (regla 2.8.1.17 RMF). Cada año se contesta aparte; null borra la respuesta. Un emisor persona moral contesta parameter_invalid en issuer.
+     * <p>
+     * POST /v1/accounting/income_up_to_4m
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/set-income-up-to4m
+     */
+    public IncomeUpTo4m setIncomeUpTo4m(SetIncomeUpTo4mParams params, RequestOptions options) {
+        return api.request("POST", "/v1/accounting/income_up_to_4m", params, null, true, IncomeUpTo4m.class, options);
+    }
+
+    public IncomeUpTo4m setIncomeUpTo4m(SetIncomeUpTo4mParams params) {
+        return setIncomeUpTo4m(params, null);
+    }
+
+    /**
      * Ver los CFDI de una cifra del cruce
      * <p>
      * Los CFDI que forman lo facturado (invoiced) de una cifra del cruce de un mes, con los mismos cálculos de Impuestos: cada factura PUE o nota de crédito en su mes y cada factura PPD por lo que se pagó en el mes, con lo que aporta. La suma de cfdi más adjustment es invoiced. Sirve para ver por qué una cifra differs: con una diferencia, explanation trae los CFDI cuya combinación la suma (cancelados después, PPD sin cobro en el mes, de los días vecinos de otro mes, notas de crédito, cobros de PPD, repetidos o no declarados) y las posibles causas. Gratis: no consulta al SAT.
@@ -292,6 +358,48 @@ public final class AccountingService {
     }
 
     /**
+     * Cambiar una cuenta del catálogo
+     * <p>
+     * Cambia el nombre, el número o el código agrupador de una cuenta, como «Editar» en Catálogo de cuentas; lo que no mande se queda igual. El catálogo es de toda la empresa (sus RFC lo comparten): una llave limitada a algunos emisores contesta issuer_not_allowed. Las pólizas, la balanza y la contabilidad electrónica usan el cambio desde ese momento y va a la bitácora.
+     * <p>
+     * POST /v1/accounting/accounts/{number}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/update-ledger-account
+     */
+    public LedgerAccount updateAccount(String number, UpdateLedgerAccountParams params, RequestOptions options) {
+        return api.request("POST", "/v1/accounting/accounts/" + ApiClient.encode(number), params, null, true, LedgerAccount.class, options);
+    }
+
+    public LedgerAccount updateAccount(String number, UpdateLedgerAccountParams params) {
+        return updateAccount(number, params, null);
+    }
+
+    public LedgerAccount updateAccount(String number) {
+        return updateAccount(number, null, null);
+    }
+
+    /**
+     * Borrar una cuenta del catálogo
+     * <p>
+     * Borra una cuenta que se agregó al catálogo (las del catálogo base no se borran). Si la usa una póliza, los saldos iniciales, una factura o una regla, contesta parameter_invalid con dónde cambiarla antes. Como el cambio, necesita una llave de todos los emisores de la empresa.
+     * <p>
+     * DELETE /v1/accounting/accounts/{number}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/delete-ledger-account
+     */
+    public Deleted deleteAccount(String number, DeleteLedgerAccountParams params, RequestOptions options) {
+        return api.request("DELETE", "/v1/accounting/accounts/" + ApiClient.encode(number), null, params, false, Deleted.class, options);
+    }
+
+    public Deleted deleteAccount(String number, DeleteLedgerAccountParams params) {
+        return deleteAccount(number, params, null);
+    }
+
+    public Deleted deleteAccount(String number) {
+        return deleteAccount(number, null, null);
+    }
+
+    /**
      * Ver los estados financieros consolidados
      * <p>
      * El estado de resultados y el balance general de varios RFC del espacio del emisor sumados cuenta por cuenta (comparten el catálogo), menos las eliminaciones del mes (POST /v1/accounting/consolidation_eliminations), con la hoja de consolidación (el saldo de cada cuenta en cada RFC, lo eliminado y el consolidado) y lo que los RFC se facturaron entre ellos sin impuestos. Los libros de cada RFC no cambian. Un emisor con un solo RFC contesta parameter_invalid en rfcs.
@@ -323,6 +431,23 @@ public final class AccountingService {
 
     public byte[] electronicAccounting(GetElectronicAccountingParams params) {
         return electronicAccounting(params, null);
+    }
+
+    /**
+     * Ver la contabilidad electrónica que recibió el SAT
+     * <p>
+     * Los envíos de contabilidad electrónica que el SAT tiene del RFC del emisor en un año (catálogo, balanzas, pólizas y auxiliares), con su folio, cuándo los recibió y su estado, leídos con la e.firma guardada. Como Contabilidad electrónica › Enviada al SAT. Necesita el permiso «Ver descargas y cumplimiento».
+     * <p>
+     * GET /v1/accounting/electronic_accounting_receipts
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/get-electronic-accounting-receipts
+     */
+    public ElectronicAccountingReceipts electronicAccountingReceipts(GetElectronicAccountingReceiptsParams params, RequestOptions options) {
+        return api.request("GET", "/v1/accounting/electronic_accounting_receipts", null, params, false, ElectronicAccountingReceipts.class, options);
+    }
+
+    public ElectronicAccountingReceipts electronicAccountingReceipts(GetElectronicAccountingReceiptsParams params) {
+        return electronicAccountingReceipts(params, null);
     }
 
     /**

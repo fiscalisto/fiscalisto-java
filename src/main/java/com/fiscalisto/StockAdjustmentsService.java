@@ -2,8 +2,10 @@
 
 package com.fiscalisto;
 
+import com.fiscalisto.model.ApproveStockAdjustmentParams;
 import com.fiscalisto.model.CreateStockAdjustmentParams;
 import com.fiscalisto.model.ListStockAdjustmentsParams;
+import com.fiscalisto.model.RejectStockAdjustmentParams;
 import com.fiscalisto.model.StockAdjustment;
 
 /**
@@ -82,5 +84,64 @@ public final class StockAdjustmentsService {
 
     public StockAdjustment get(String id) {
         return get(id, null);
+    }
+
+    /**
+     * Aprobar un ajuste
+     * <p>
+     * Un ajuste que espera aprobación (status pending, hecho en la app con «Aprobar ajustes» encendido) pasa su paso; con el último se aplica (status applied). La llave actúa como quien la creó, con su acceso en la empresa: debe poder aprobar ese paso, y no el ajuste que esa persona hizo (team_permission_denied, inventory_refused).
+     * <p>
+     * POST /v1/stock_adjustments/{id}/approve
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/inventario/approve-stock-adjustment
+     */
+    public StockAdjustment approve(String id, ApproveStockAdjustmentParams params, RequestOptions options) {
+        return api.request("POST", "/v1/stock_adjustments/" + ApiClient.encode(id) + "/approve", params, null, true, StockAdjustment.class, options);
+    }
+
+    public StockAdjustment approve(String id, ApproveStockAdjustmentParams params) {
+        return approve(id, params, null);
+    }
+
+    public StockAdjustment approve(String id) {
+        return approve(id, null, null);
+    }
+
+    /**
+     * Rechazar un ajuste
+     * <p>
+     * Un ajuste que espera aprobación queda rechazado (status rejected): nada se mueve. La llave actúa como quien la creó, como al aprobar.
+     * <p>
+     * POST /v1/stock_adjustments/{id}/reject
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/inventario/reject-stock-adjustment
+     */
+    public StockAdjustment reject(String id, RejectStockAdjustmentParams params, RequestOptions options) {
+        return api.request("POST", "/v1/stock_adjustments/" + ApiClient.encode(id) + "/reject", params, null, true, StockAdjustment.class, options);
+    }
+
+    public StockAdjustment reject(String id, RejectStockAdjustmentParams params) {
+        return reject(id, params, null);
+    }
+
+    public StockAdjustment reject(String id) {
+        return reject(id, null, null);
+    }
+
+    /**
+     * Deshacer un ajuste
+     * <p>
+     * Lo que movió un ajuste aplicado regresa (status reversed), como «Deshacer» en la app. Uno que no está aplicado: 400 inventory_refused.
+     * <p>
+     * POST /v1/stock_adjustments/{id}/reverse
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/inventario/reverse-stock-adjustment
+     */
+    public StockAdjustment reverse(String id, RequestOptions options) {
+        return api.request("POST", "/v1/stock_adjustments/" + ApiClient.encode(id) + "/reverse", null, null, true, StockAdjustment.class, options);
+    }
+
+    public StockAdjustment reverse(String id) {
+        return reverse(id, null);
     }
 }

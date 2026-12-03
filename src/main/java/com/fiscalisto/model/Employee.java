@@ -259,6 +259,12 @@ public class Employee {
     private String exitReason;
 
     /**
+     * Registro patronal asignado al empleado, o null si usa el principal del emisor.
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
      * Lo que el SAT podría observar de sus datos, antes de timbrar.
      */
     @JsonProperty("warnings")
@@ -799,6 +805,18 @@ public class Employee {
 
     public Employee setExitReason(String exitReason) {
         this.exitReason = exitReason;
+        return this;
+    }
+
+    /**
+     * Registro patronal asignado al empleado, o null si usa el principal del emisor.
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public Employee setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
         return this;
     }
 

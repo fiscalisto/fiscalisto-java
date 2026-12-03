@@ -3,18 +3,23 @@
 package com.fiscalisto;
 
 import com.fiscalisto.model.CancelInvoiceParams;
+import com.fiscalisto.model.CreateInvoiceShareLinkParams;
 import com.fiscalisto.model.Deleted;
+import com.fiscalisto.model.DuplicateInvoiceParams;
 import com.fiscalisto.model.GetInvoiceCancellationReceiptParams;
 import com.fiscalisto.model.GetInvoiceParams;
 import com.fiscalisto.model.GetInvoicePdfParams;
 import com.fiscalisto.model.GetInvoiceXmlParams;
 import com.fiscalisto.model.Invoice;
 import com.fiscalisto.model.InvoiceCreate;
+import com.fiscalisto.model.InvoiceOnlinePayment;
 import com.fiscalisto.model.InvoicePreview;
+import com.fiscalisto.model.InvoiceShareLink;
 import com.fiscalisto.model.ListInvoicesParams;
 import com.fiscalisto.model.MarkInvoicePaidParams;
 import com.fiscalisto.model.SearchInvoicesParams;
 import com.fiscalisto.model.SendInvoiceParams;
+import com.fiscalisto.model.SetInvoiceOnlinePaymentParams;
 import com.fiscalisto.model.UpdateInvoiceParams;
 
 /**
@@ -355,5 +360,98 @@ public final class InvoicesService {
 
     public Invoice markUnpaid(String id) {
         return markUnpaid(id, null);
+    }
+
+    /**
+     * Cambiar el cobro en línea de una factura
+     * <p>
+     * Por encima de las reglas, para una factura de ingreso timbrada: auto (las reglas), allow, stripe, mercadopago u off (solo transferencia). En una empresa, lo hace la persona que creó la llave si puede timbrar o administra las cuentas; todo menos off pide empresa:cuentas.
+     * <p>
+     * POST /v1/invoices/{id}/online_payment
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/cuentas-por-cobrar/set-invoice-online-payment
+     */
+    public InvoiceOnlinePayment setOnlinePayment(String id, SetInvoiceOnlinePaymentParams params, RequestOptions options) {
+        return api.request("POST", "/v1/invoices/" + ApiClient.encode(id) + "/online_payment", params, null, true, InvoiceOnlinePayment.class, options);
+    }
+
+    public InvoiceOnlinePayment setOnlinePayment(String id, SetInvoiceOnlinePaymentParams params) {
+        return setOnlinePayment(id, params, null);
+    }
+
+    /**
+     * Crear un enlace para descargar una factura
+     * <p>
+     * Como «Compartir» en la app: un enlace que abre cualquiera que lo tenga, sin llave, para descargar el PDF y el XML de una factura timbrada y vigente, hasta que vence (1 día por omisión, hasta 30). Una que no está vigente contesta 409 invoice_not_valid.
+     * <p>
+     * POST /v1/invoices/{id}/share_link
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/facturas/create-invoice-share-link
+     */
+    public InvoiceShareLink createShareLink(String id, CreateInvoiceShareLinkParams params, RequestOptions options) {
+        return api.request("POST", "/v1/invoices/" + ApiClient.encode(id) + "/share_link", params, null, true, InvoiceShareLink.class, options);
+    }
+
+    public InvoiceShareLink createShareLink(String id, CreateInvoiceShareLinkParams params) {
+        return createShareLink(id, params, null);
+    }
+
+    public InvoiceShareLink createShareLink(String id) {
+        return createShareLink(id, null, null);
+    }
+
+    /**
+     * Duplicar una factura en un borrador
+     * <p>
+     * Como «Duplicar» en la app: un borrador nuevo (status draft) con el mismo cliente, conceptos y condiciones de pago que una factura de ingreso timbrada; nunca se timbra solo. Cámbielo con POST /v1/invoices/{id} y timbrelo con POST /v1/invoices/{id}/stamp. Con substitute: true es «Corregir (sustituir)»: al timbrarlo se cancela la original.
+     * <p>
+     * POST /v1/invoices/{id}/duplicate
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/facturas/duplicate-invoice
+     */
+    public Invoice duplicate(String id, DuplicateInvoiceParams params, RequestOptions options) {
+        return api.request("POST", "/v1/invoices/" + ApiClient.encode(id) + "/duplicate", params, null, true, Invoice.class, options);
+    }
+
+    public Invoice duplicate(String id, DuplicateInvoiceParams params) {
+        return duplicate(id, params, null);
+    }
+
+    public Invoice duplicate(String id) {
+        return duplicate(id, null, null);
+    }
+
+    /**
+     * Reintentar ahora una factura en cola
+     * <p>
+     * Como «Reintentar ahora»: la manda al PAC ya, en vez de esperar su siguiente intento. Contesta la factura: 200 si se timbró (o el PAC la rechazó), 202 si sigue en cola. Una que no está en cola contesta 409 invoice_not_queued.
+     * <p>
+     * POST /v1/invoices/{id}/retry_stamp
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/facturas/retry-queued-invoice
+     */
+    public Invoice retryStamp(String id, RequestOptions options) {
+        return api.request("POST", "/v1/invoices/" + ApiClient.encode(id) + "/retry_stamp", null, null, true, Invoice.class, options);
+    }
+
+    public Invoice retryStamp(String id) {
+        return retryStamp(id, null);
+    }
+
+    /**
+     * Descartar una factura en cola
+     * <p>
+     * Como «Descartar»: la saca de la cola y nunca se vuelve a mandar. Antes se revisa si el PAC ya la tiene: si la tiene, queda registrada como timbrada. Contesta 202 mientras el PAC confirma que no la timbró. Una que no está en cola contesta 409 invoice_not_queued.
+     * <p>
+     * POST /v1/invoices/{id}/discard
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/facturas/discard-queued-invoice
+     */
+    public Invoice discard(String id, RequestOptions options) {
+        return api.request("POST", "/v1/invoices/" + ApiClient.encode(id) + "/discard", null, null, true, Invoice.class, options);
+    }
+
+    public Invoice discard(String id) {
+        return discard(id, null);
     }
 }

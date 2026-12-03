@@ -2,15 +2,21 @@
 
 package com.fiscalisto;
 
+import com.fiscalisto.model.ClosePosSessionParams;
+import com.fiscalisto.model.CreatePosCashMovementParams;
 import com.fiscalisto.model.CreatePosGiftCardParams;
 import com.fiscalisto.model.CreatePosKdsOrderParams;
 import com.fiscalisto.model.CreatePosLoyaltyAccountParams;
+import com.fiscalisto.model.CreatePosReturnParams;
+import com.fiscalisto.model.CreatePosSaleParams;
 import com.fiscalisto.model.GetPosReportParams;
 import com.fiscalisto.model.ListPosGiftCardsParams;
 import com.fiscalisto.model.ListPosKdsOrdersParams;
 import com.fiscalisto.model.ListPosLoyaltyAccountsParams;
 import com.fiscalisto.model.ListPosRegistersParams;
 import com.fiscalisto.model.ListPosSessionsParams;
+import com.fiscalisto.model.OpenPosSessionParams;
+import com.fiscalisto.model.PosCashMovement;
 import com.fiscalisto.model.PosGiftCard;
 import com.fiscalisto.model.PosGiftCardList;
 import com.fiscalisto.model.PosKdsOrder;
@@ -19,6 +25,9 @@ import com.fiscalisto.model.PosLoyaltyAccount;
 import com.fiscalisto.model.PosLoyaltyAccountList;
 import com.fiscalisto.model.PosRegisterList;
 import com.fiscalisto.model.PosReport;
+import com.fiscalisto.model.PosReturn;
+import com.fiscalisto.model.PosSale;
+import com.fiscalisto.model.PosSession;
 import com.fiscalisto.model.PosSessionList;
 import com.fiscalisto.model.ReloadPosGiftCardParams;
 import com.fiscalisto.model.UpdatePosKdsOrderParams;
@@ -57,7 +66,7 @@ public final class PosService {
     /**
      * Listar turnos y cortes de caja
      * <p>
-     * Los turnos abiertos y cerrados de las cajas del emisor, con ventas brutas, fondo inicial y diferencias de Corte Z.
+     * Los turnos abiertos y cerrados de las cajas del emisor, con ventas brutas, fondo inicial y diferencias de Corte Z. En una empresa, como los ve en la caja la persona que creó la llave: pide su permiso «Ver tickets de autofactura», y en una caja con corte a ciegas, a quien no es supervisor no le muestra lo esperado ni la diferencia (`null`).
      * <p>
      * GET /v1/pos/sessions
      * <p>
@@ -73,6 +82,91 @@ public final class PosService {
 
     public PosSessionList listSessions() {
         return listSessions(null, null);
+    }
+
+    /**
+     * Abrir un turno de caja
+     * <p>
+     * Abre el turno de una caja con su fondo inicial, como «Abrir turno» en la caja. La llave cobra como la persona que la creó: necesita su permiso de Punto de venta y su RFC, y si esa persona es un cajero (Configurar caja › Cajeros y PIN), solo en sus cajas; una caja con PIN de cajero obligatorio solo la abre uno de sus cajeros. Queda marcado «vía API» en el corte.
+     * <p>
+     * POST /v1/pos/sessions
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/punto-de-venta/open-pos-session
+     */
+    public PosSession openSession(OpenPosSessionParams params, RequestOptions options) {
+        return api.request("POST", "/v1/pos/sessions", params, null, true, PosSession.class, options);
+    }
+
+    public PosSession openSession(OpenPosSessionParams params) {
+        return openSession(params, null);
+    }
+
+    /**
+     * Registrar un ingreso o retiro de efectivo
+     * <p>
+     * Un fondo o ingreso (`in`) o un retiro o sangría (`out`) del cajón en un turno abierto. Cuenta en el efectivo esperado del corte.
+     * <p>
+     * POST /v1/pos/sessions/{id}/cash_movements
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/punto-de-venta/create-pos-cash-movement
+     */
+    public PosCashMovement createCashMovement(String id, CreatePosCashMovementParams params, RequestOptions options) {
+        return api.request("POST", "/v1/pos/sessions/" + ApiClient.encode(id) + "/cash_movements", params, null, true, PosCashMovement.class, options);
+    }
+
+    public PosCashMovement createCashMovement(String id, CreatePosCashMovementParams params) {
+        return createCashMovement(id, params, null);
+    }
+
+    /**
+     * Cobrar una venta
+     * <p>
+     * Cobra una venta en un turno abierto, como en la caja: los precios, promociones, impuestos y descuentos los calcula Fiscalisto con las reglas de la caja, descuenta existencias del almacén del turno y crea su ticket, que el cliente factura en el portal de autofactura o entra en la factura global. Un descuento o precio que la caja pide autorizar con PIN de supervisor solo lo da una llave de un administrador.
+     * <p>
+     * POST /v1/pos/sessions/{id}/sales
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/punto-de-venta/create-pos-sale
+     */
+    public PosSale createSale(String id, CreatePosSaleParams params, RequestOptions options) {
+        return api.request("POST", "/v1/pos/sessions/" + ApiClient.encode(id) + "/sales", params, null, true, PosSale.class, options);
+    }
+
+    public PosSale createSale(String id, CreatePosSaleParams params) {
+        return createSale(id, params, null);
+    }
+
+    /**
+     * Registrar una devolución
+     * <p>
+     * Devuelve renglones de una venta en un turno abierto y reembolsa, como «Devolución» en la caja: nunca más de lo que se pagó de esa forma. Si la venta ya se facturó, timbra la nota de crédito, y para eso la persona de la llave necesita el permiso de timbrar.
+     * <p>
+     * POST /v1/pos/sessions/{id}/returns
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/punto-de-venta/create-pos-return
+     */
+    public PosReturn createReturn(String id, CreatePosReturnParams params, RequestOptions options) {
+        return api.request("POST", "/v1/pos/sessions/" + ApiClient.encode(id) + "/returns", params, null, true, PosReturn.class, options);
+    }
+
+    public PosReturn createReturn(String id, CreatePosReturnParams params) {
+        return createReturn(id, params, null);
+    }
+
+    /**
+     * Cerrar un turno (corte de caja)
+     * <p>
+     * Cierra el turno con el efectivo contado y guarda su Corte Z. Con corte ciego, quien no es supervisor no ve el efectivo esperado ni la diferencia. Avisa con el webhook pos.shift_closed.
+     * <p>
+     * POST /v1/pos/sessions/{id}/close
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/punto-de-venta/close-pos-session
+     */
+    public PosSession closeSession(String id, ClosePosSessionParams params, RequestOptions options) {
+        return api.request("POST", "/v1/pos/sessions/" + ApiClient.encode(id) + "/close", params, null, true, PosSession.class, options);
+    }
+
+    public PosSession closeSession(String id, ClosePosSessionParams params) {
+        return closeSession(id, params, null);
     }
 
     /**

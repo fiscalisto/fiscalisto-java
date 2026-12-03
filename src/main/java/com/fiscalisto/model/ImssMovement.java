@@ -42,6 +42,12 @@ public class ImssMovement {
     private StringOr<Issuer> issuer;
 
     /**
+     * Registro patronal ante el IMSS en el que se presenta el movimiento.
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
+
+    /**
      * El empleado (emp_…).
      */
     @JsonProperty("employee")
@@ -128,6 +134,18 @@ public class ImssMovement {
     private ImssMovementImssRejection imssRejection;
 
     /**
+     * El último día para presentarlo: 5 días hábiles después de su fecha (LSS art. 15); la modificación bimestral de salario variable, el quinto día hábil del bimestre. null si ya se presentó.
+     */
+    @JsonProperty("due_date")
+    private String dueDate;
+
+    /**
+     * Enviado al IDSE desde la app (Enviar al IDSE en Nómina › IMSS) y esperando la respuesta del IMSS: no se puede cambiar ni borrar hasta entonces. null si no.
+     */
+    @JsonProperty("idse_submission")
+    private ImssMovementIdseSubmission idseSubmission;
+
+    /**
      * Lo que el IMSS rechazaría en su renglón (vacío: listo para el archivo).
      */
     @JsonProperty("problems")
@@ -190,6 +208,18 @@ public class ImssMovement {
     @JsonIgnore
     public ImssMovement setIssuer(Issuer issuer) {
         return setIssuer(StringOr.of(issuer));
+    }
+
+    /**
+     * Registro patronal ante el IMSS en el que se presenta el movimiento.
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public ImssMovement setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
+        return this;
     }
 
     /**
@@ -369,6 +399,30 @@ public class ImssMovement {
 
     public ImssMovement setImssRejection(ImssMovementImssRejection imssRejection) {
         this.imssRejection = imssRejection;
+        return this;
+    }
+
+    /**
+     * El último día para presentarlo: 5 días hábiles después de su fecha (LSS art. 15); la modificación bimestral de salario variable, el quinto día hábil del bimestre. null si ya se presentó.
+     */
+    public String getDueDate() {
+        return dueDate;
+    }
+
+    public ImssMovement setDueDate(String dueDate) {
+        this.dueDate = dueDate;
+        return this;
+    }
+
+    /**
+     * Enviado al IDSE desde la app (Enviar al IDSE en Nómina › IMSS) y esperando la respuesta del IMSS: no se puede cambiar ni borrar hasta entonces. null si no.
+     */
+    public ImssMovementIdseSubmission getIdseSubmission() {
+        return idseSubmission;
+    }
+
+    public ImssMovement setIdseSubmission(ImssMovementIdseSubmission idseSubmission) {
+        this.idseSubmission = idseSubmission;
         return this;
     }
 

@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 /**
  * CreatePayrollProvisionParams: los campos de «Registrar las cuotas patronales de un mes».
@@ -26,6 +27,12 @@ public class CreatePayrollProvisionParams {
      */
     @JsonProperty("employer_risk_premium")
     private BigDecimal employerRiskPremium;
+
+    /**
+     * Cuando el emisor tiene varios registros patronales: prima de riesgo por registro patronal ({ registro_patronal: fraccion }). Se guarda en cada registro.
+     */
+    @JsonProperty("employer_risk_premiums")
+    private Map<String, Object> employerRiskPremiums;
 
     /**
      * Las cuotas patronales al IMSS en pesos, si no quiere el calculado (el del SUA, por ejemplo).
@@ -78,6 +85,18 @@ public class CreatePayrollProvisionParams {
     @JsonIgnore
     public CreatePayrollProvisionParams setEmployerRiskPremium(double employerRiskPremium) {
         return setEmployerRiskPremium(BigDecimal.valueOf(employerRiskPremium));
+    }
+
+    /**
+     * Cuando el emisor tiene varios registros patronales: prima de riesgo por registro patronal ({ registro_patronal: fraccion }). Se guarda en cada registro.
+     */
+    public Map<String, Object> getEmployerRiskPremiums() {
+        return employerRiskPremiums;
+    }
+
+    public CreatePayrollProvisionParams setEmployerRiskPremiums(Map<String, Object> employerRiskPremiums) {
+        this.employerRiskPremiums = employerRiskPremiums;
+        return this;
     }
 
     /**

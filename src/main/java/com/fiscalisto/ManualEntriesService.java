@@ -6,9 +6,13 @@ import com.fiscalisto.model.CreateManualEntryParams;
 import com.fiscalisto.model.Deleted;
 import com.fiscalisto.model.ImportManualEntriesParams;
 import com.fiscalisto.model.ListManualEntriesParams;
+import com.fiscalisto.model.ListManualEntryFilesParams;
+import com.fiscalisto.model.ManualEntryFile;
+import com.fiscalisto.model.ManualEntryFileList;
 import com.fiscalisto.model.ManualEntryImport;
 import com.fiscalisto.model.ManualJournalEntry;
 import com.fiscalisto.model.UpdateManualEntryParams;
+import com.fiscalisto.model.UploadManualEntryFileParams;
 
 /**
  * Contabilidad: client.manualEntries().
@@ -120,6 +124,78 @@ public final class ManualEntriesService {
 
     public Deleted delete(String id) {
         return delete(id, null);
+    }
+
+    /**
+     * Listar los archivos de una póliza a mano
+     * <p>
+     * Los archivos guardados con la póliza (el estado de cuenta, un contrato, el cálculo de una provisión), el más nuevo primero, como «Archivos» en la póliza de la app.
+     * <p>
+     * GET /v1/accounting/manual_entries/{id}/files
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/list-manual-entry-files
+     */
+    public ManualEntryFileList listFiles(String id, ListManualEntryFilesParams params, RequestOptions options) {
+        return api.request("GET", "/v1/accounting/manual_entries/" + ApiClient.encode(id) + "/files", null, params, false, ManualEntryFileList.class, options);
+    }
+
+    public ManualEntryFileList listFiles(String id, ListManualEntryFilesParams params) {
+        return listFiles(id, params, null);
+    }
+
+    public ManualEntryFileList listFiles(String id) {
+        return listFiles(id, null, null);
+    }
+
+    /**
+     * Guardar un archivo con una póliza a mano
+     * <p>
+     * Guarda un archivo con la póliza: PDF, imagen, Word, Excel, CSV, XML o ZIP, hasta 20 por póliza. Se revisa que sea lo que dice su extensión y cuenta en el espacio de su plan; sin espacio, o con un tipo que no se acepta, contesta parameter_invalid en file.
+     * <p>
+     * POST /v1/accounting/manual_entries/{id}/files
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/upload-manual-entry-file
+     */
+    public ManualEntryFile uploadFile(String id, UploadManualEntryFileParams params, RequestOptions options) {
+        return api.request("POST", "/v1/accounting/manual_entries/" + ApiClient.encode(id) + "/files", params, null, true, ManualEntryFile.class, options);
+    }
+
+    public ManualEntryFile uploadFile(String id, UploadManualEntryFileParams params) {
+        return uploadFile(id, params, null);
+    }
+
+    /**
+     * Descargar un archivo de una póliza
+     * <p>
+     * El archivo como se subió, siempre como descarga.
+     * <p>
+     * GET /v1/accounting/manual_entry_files/{id}/download
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/download-manual-entry-file
+     */
+    public String downloadFile(String id, RequestOptions options) {
+        return new String(api.bytes("GET", "/v1/accounting/manual_entry_files/" + ApiClient.encode(id) + "/download", null, null, false, options), java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    public String downloadFile(String id) {
+        return downloadFile(id, null);
+    }
+
+    /**
+     * Borrar un archivo de una póliza
+     * <p>
+     * Lo borra para siempre; la póliza no cambia.
+     * <p>
+     * DELETE /v1/accounting/manual_entry_files/{id}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/contabilidad/delete-manual-entry-file
+     */
+    public Deleted deleteFile(String id, RequestOptions options) {
+        return api.request("DELETE", "/v1/accounting/manual_entry_files/" + ApiClient.encode(id), null, null, false, Deleted.class, options);
+    }
+
+    public Deleted deleteFile(String id) {
+        return deleteFile(id, null);
     }
 
     /**

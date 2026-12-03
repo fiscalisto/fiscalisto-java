@@ -21,6 +21,9 @@ public final class FiscalistoClient {
     private final InvoicesService invoices;
     private final ReceivablesService receivables;
     private final CustomersService customers;
+    private final CollectionSettingsService collectionSettings;
+    private final CollectionRemindersService collectionReminders;
+    private final OnlinePaymentSettingsService onlinePaymentSettings;
     private final CashForecastService cashForecast;
     private final BankTransactionsService bankTransactions;
     private final PurchaseReceiptsService purchaseReceipts;
@@ -38,6 +41,10 @@ public final class FiscalistoClient {
     private final PayrollPayoutsService payrollPayouts;
     private final ImssMovementsService imssMovements;
     private final ImssFilesService imssFiles;
+    private final IdseService idse;
+    private final IdseSubmissionsService idseSubmissions;
+    private final IdseLotesService idseLotes;
+    private final IdseEmisionesService idseEmisiones;
     private final EmployeeDeductionsService employeeDeductions;
     private final VariableSalariesService variableSalaries;
     private final AnnualAdjustmentsService annualAdjustments;
@@ -88,6 +95,24 @@ public final class FiscalistoClient {
     private final StockMovementsService stockMovements;
     private final StockAdjustmentsService stockAdjustments;
     private final ProductionOrdersService productionOrders;
+    private final PurchaseOrdersService purchaseOrders;
+    private final DirectPurchasesService directPurchases;
+    private final PurchaseOrderPaymentsService purchaseOrderPayments;
+    private final PurchaseApprovalStepsService purchaseApprovalSteps;
+    private final PurchaseProjectsService purchaseProjects;
+    private final PurchaseSchedulesService purchaseSchedules;
+    private final SupplierPortalSettingsService supplierPortalSettings;
+    private final SupplierPortalRequirementsService supplierPortalRequirements;
+    private final PortalSuppliersService portalSuppliers;
+    private final PaymentPlanTemplatesService paymentPlanTemplates;
+    private final RequisitionsService requisitions;
+    private final SupplierProductsService supplierProducts;
+    private final SupplierPriceRequestsService supplierPriceRequests;
+    private final StockTransfersService stockTransfers;
+    private final StockCountsService stockCounts;
+    private final InventorySettingsService inventorySettings;
+    private final ReorderSuggestionsService reorderSuggestions;
+    private final InventoryReportService inventoryReport;
     private final SatCatalogsService satCatalogs;
     private final SatListsService satLists;
     private final CfdiVerificationsService cfdiVerifications;
@@ -95,11 +120,15 @@ public final class FiscalistoClient {
     private final InvitationsService invitations;
     private final RolesService roles;
     private final PermissionsService permissions;
+    private final OrgChartService orgChart;
+    private final ApprovalPolicyService approvalPolicy;
     private final ExportsService exports;
     private final SatDownloadsService satDownloads;
     private final SatInvoicesService satInvoices;
     private final SatRetentionsService satRetentions;
-    private final PortalSuppliersService portalSuppliers;
+    private final StampQueueService stampQueue;
+    private final ApprovalRequestsService approvalRequests;
+    private final CancellationRequestsService cancellationRequests;
     private final SupplierInvoicesService supplierInvoices;
     private final PayableInvoicesService payableInvoices;
     private final PayoutsService payouts;
@@ -110,6 +139,7 @@ public final class FiscalistoClient {
     private final TicketsService tickets;
     private final PosService pos;
     private final AccountingService accounting;
+    private final VatRefundRequestsService vatRefundRequests;
     private final ManualEntriesService manualEntries;
     private final AutomaticEntriesService automaticEntries;
     private final PrepaidExpensesService prepaidExpenses;
@@ -137,6 +167,8 @@ public final class FiscalistoClient {
     private final BankMovementsService bankMovements;
     private final StoreConnectionsService storeConnections;
     private final RecurringInvoicesService recurringInvoices;
+    private final InpcAdjustmentsService inpcAdjustments;
+    private final PendingItemsService pendingItems;
     private final QuotesService quotes;
     private final SalesOrdersService salesOrders;
     private final ApiKeysService apiKeys;
@@ -167,6 +199,9 @@ public final class FiscalistoClient {
         this.invoices = new InvoicesService(api);
         this.receivables = new ReceivablesService(api);
         this.customers = new CustomersService(api);
+        this.collectionSettings = new CollectionSettingsService(api);
+        this.collectionReminders = new CollectionRemindersService(api);
+        this.onlinePaymentSettings = new OnlinePaymentSettingsService(api);
         this.cashForecast = new CashForecastService(api);
         this.bankTransactions = new BankTransactionsService(api);
         this.purchaseReceipts = new PurchaseReceiptsService(api);
@@ -184,6 +219,10 @@ public final class FiscalistoClient {
         this.payrollPayouts = new PayrollPayoutsService(api);
         this.imssMovements = new ImssMovementsService(api);
         this.imssFiles = new ImssFilesService(api);
+        this.idse = new IdseService(api);
+        this.idseSubmissions = new IdseSubmissionsService(api);
+        this.idseLotes = new IdseLotesService(api);
+        this.idseEmisiones = new IdseEmisionesService(api);
         this.employeeDeductions = new EmployeeDeductionsService(api);
         this.variableSalaries = new VariableSalariesService(api);
         this.annualAdjustments = new AnnualAdjustmentsService(api);
@@ -234,6 +273,24 @@ public final class FiscalistoClient {
         this.stockMovements = new StockMovementsService(api);
         this.stockAdjustments = new StockAdjustmentsService(api);
         this.productionOrders = new ProductionOrdersService(api);
+        this.purchaseOrders = new PurchaseOrdersService(api);
+        this.directPurchases = new DirectPurchasesService(api);
+        this.purchaseOrderPayments = new PurchaseOrderPaymentsService(api);
+        this.purchaseApprovalSteps = new PurchaseApprovalStepsService(api);
+        this.purchaseProjects = new PurchaseProjectsService(api);
+        this.purchaseSchedules = new PurchaseSchedulesService(api);
+        this.supplierPortalSettings = new SupplierPortalSettingsService(api);
+        this.supplierPortalRequirements = new SupplierPortalRequirementsService(api);
+        this.portalSuppliers = new PortalSuppliersService(api);
+        this.paymentPlanTemplates = new PaymentPlanTemplatesService(api);
+        this.requisitions = new RequisitionsService(api);
+        this.supplierProducts = new SupplierProductsService(api);
+        this.supplierPriceRequests = new SupplierPriceRequestsService(api);
+        this.stockTransfers = new StockTransfersService(api);
+        this.stockCounts = new StockCountsService(api);
+        this.inventorySettings = new InventorySettingsService(api);
+        this.reorderSuggestions = new ReorderSuggestionsService(api);
+        this.inventoryReport = new InventoryReportService(api);
         this.satCatalogs = new SatCatalogsService(api);
         this.satLists = new SatListsService(api);
         this.cfdiVerifications = new CfdiVerificationsService(api);
@@ -241,11 +298,15 @@ public final class FiscalistoClient {
         this.invitations = new InvitationsService(api);
         this.roles = new RolesService(api);
         this.permissions = new PermissionsService(api);
+        this.orgChart = new OrgChartService(api);
+        this.approvalPolicy = new ApprovalPolicyService(api);
         this.exports = new ExportsService(api);
         this.satDownloads = new SatDownloadsService(api);
         this.satInvoices = new SatInvoicesService(api);
         this.satRetentions = new SatRetentionsService(api);
-        this.portalSuppliers = new PortalSuppliersService(api);
+        this.stampQueue = new StampQueueService(api);
+        this.approvalRequests = new ApprovalRequestsService(api);
+        this.cancellationRequests = new CancellationRequestsService(api);
         this.supplierInvoices = new SupplierInvoicesService(api);
         this.payableInvoices = new PayableInvoicesService(api);
         this.payouts = new PayoutsService(api);
@@ -256,6 +317,7 @@ public final class FiscalistoClient {
         this.tickets = new TicketsService(api);
         this.pos = new PosService(api);
         this.accounting = new AccountingService(api);
+        this.vatRefundRequests = new VatRefundRequestsService(api);
         this.manualEntries = new ManualEntriesService(api);
         this.automaticEntries = new AutomaticEntriesService(api);
         this.prepaidExpenses = new PrepaidExpensesService(api);
@@ -283,6 +345,8 @@ public final class FiscalistoClient {
         this.bankMovements = new BankMovementsService(api);
         this.storeConnections = new StoreConnectionsService(api);
         this.recurringInvoices = new RecurringInvoicesService(api);
+        this.inpcAdjustments = new InpcAdjustmentsService(api);
+        this.pendingItems = new PendingItemsService(api);
         this.quotes = new QuotesService(api);
         this.salesOrders = new SalesOrdersService(api);
         this.apiKeys = new ApiKeysService(api);
@@ -348,6 +412,21 @@ public final class FiscalistoClient {
     /** Cuentas por cobrar. */
     public CustomersService customers() {
         return customers;
+    }
+
+    /** Cuentas por cobrar. */
+    public CollectionSettingsService collectionSettings() {
+        return collectionSettings;
+    }
+
+    /** Cuentas por cobrar. */
+    public CollectionRemindersService collectionReminders() {
+        return collectionReminders;
+    }
+
+    /** Cuentas por cobrar. */
+    public OnlinePaymentSettingsService onlinePaymentSettings() {
+        return onlinePaymentSettings;
     }
 
     /** Flujo de efectivo. */
@@ -433,6 +512,26 @@ public final class FiscalistoClient {
     /** Nómina. */
     public ImssFilesService imssFiles() {
         return imssFiles;
+    }
+
+    /** Nómina. */
+    public IdseService idse() {
+        return idse;
+    }
+
+    /** Nómina. */
+    public IdseSubmissionsService idseSubmissions() {
+        return idseSubmissions;
+    }
+
+    /** Nómina. */
+    public IdseLotesService idseLotes() {
+        return idseLotes;
+    }
+
+    /** Nómina. */
+    public IdseEmisionesService idseEmisiones() {
+        return idseEmisiones;
     }
 
     /** Nómina. */
@@ -685,6 +784,96 @@ public final class FiscalistoClient {
         return productionOrders;
     }
 
+    /** Órdenes de compra. */
+    public PurchaseOrdersService purchaseOrders() {
+        return purchaseOrders;
+    }
+
+    /** Órdenes de compra. */
+    public DirectPurchasesService directPurchases() {
+        return directPurchases;
+    }
+
+    /** Órdenes de compra. */
+    public PurchaseOrderPaymentsService purchaseOrderPayments() {
+        return purchaseOrderPayments;
+    }
+
+    /** Órdenes de compra. */
+    public PurchaseApprovalStepsService purchaseApprovalSteps() {
+        return purchaseApprovalSteps;
+    }
+
+    /** Órdenes de compra. */
+    public PurchaseProjectsService purchaseProjects() {
+        return purchaseProjects;
+    }
+
+    /** Órdenes de compra. */
+    public PurchaseSchedulesService purchaseSchedules() {
+        return purchaseSchedules;
+    }
+
+    /** Portal de proveedores. */
+    public SupplierPortalSettingsService supplierPortalSettings() {
+        return supplierPortalSettings;
+    }
+
+    /** Portal de proveedores. */
+    public SupplierPortalRequirementsService supplierPortalRequirements() {
+        return supplierPortalRequirements;
+    }
+
+    /** Portal de proveedores. */
+    public PortalSuppliersService portalSuppliers() {
+        return portalSuppliers;
+    }
+
+    /** Órdenes de compra. */
+    public PaymentPlanTemplatesService paymentPlanTemplates() {
+        return paymentPlanTemplates;
+    }
+
+    /** Órdenes de compra. */
+    public RequisitionsService requisitions() {
+        return requisitions;
+    }
+
+    /** Órdenes de compra. */
+    public SupplierProductsService supplierProducts() {
+        return supplierProducts;
+    }
+
+    /** Órdenes de compra. */
+    public SupplierPriceRequestsService supplierPriceRequests() {
+        return supplierPriceRequests;
+    }
+
+    /** Inventario. */
+    public StockTransfersService stockTransfers() {
+        return stockTransfers;
+    }
+
+    /** Inventario. */
+    public StockCountsService stockCounts() {
+        return stockCounts;
+    }
+
+    /** Inventario. */
+    public InventorySettingsService inventorySettings() {
+        return inventorySettings;
+    }
+
+    /** Inventario. */
+    public ReorderSuggestionsService reorderSuggestions() {
+        return reorderSuggestions;
+    }
+
+    /** Inventario. */
+    public InventoryReportService inventoryReport() {
+        return inventoryReport;
+    }
+
     /** Catálogos del SAT. */
     public SatCatalogsService satCatalogs() {
         return satCatalogs;
@@ -720,6 +909,16 @@ public final class FiscalistoClient {
         return permissions;
     }
 
+    /** Equipo. */
+    public OrgChartService orgChart() {
+        return orgChart;
+    }
+
+    /** Equipo. */
+    public ApprovalPolicyService approvalPolicy() {
+        return approvalPolicy;
+    }
+
     /** Exportaciones. */
     public ExportsService exports() {
         return exports;
@@ -740,9 +939,19 @@ public final class FiscalistoClient {
         return satRetentions;
     }
 
-    /** Portal de proveedores. */
-    public PortalSuppliersService portalSuppliers() {
-        return portalSuppliers;
+    /** Facturas. */
+    public StampQueueService stampQueue() {
+        return stampQueue;
+    }
+
+    /** Facturas. */
+    public ApprovalRequestsService approvalRequests() {
+        return approvalRequests;
+    }
+
+    /** Descargas del SAT. */
+    public CancellationRequestsService cancellationRequests() {
+        return cancellationRequests;
     }
 
     /** Portal de proveedores. */
@@ -793,6 +1002,11 @@ public final class FiscalistoClient {
     /** Contabilidad. */
     public AccountingService accounting() {
         return accounting;
+    }
+
+    /** Contabilidad. */
+    public VatRefundRequestsService vatRefundRequests() {
+        return vatRefundRequests;
     }
 
     /** Contabilidad. */
@@ -928,6 +1142,16 @@ public final class FiscalistoClient {
     /** Facturas recurrentes. */
     public RecurringInvoicesService recurringInvoices() {
         return recurringInvoices;
+    }
+
+    /** Facturas recurrentes. */
+    public InpcAdjustmentsService inpcAdjustments() {
+        return inpcAdjustments;
+    }
+
+    /** Facturas. */
+    public PendingItemsService pendingItems() {
+        return pendingItems;
     }
 
     /** Cotizaciones. */

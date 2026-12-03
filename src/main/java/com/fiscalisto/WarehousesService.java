@@ -2,9 +2,11 @@
 
 package com.fiscalisto;
 
+import com.fiscalisto.model.CreateWarehouseParams;
 import com.fiscalisto.model.ListWarehouseStockParams;
 import com.fiscalisto.model.ListWarehousesParams;
 import com.fiscalisto.model.StockLevel;
+import com.fiscalisto.model.UpdateWarehouseParams;
 import com.fiscalisto.model.Warehouse;
 import com.fiscalisto.model.WarehouseList;
 
@@ -40,6 +42,23 @@ public final class WarehousesService {
     }
 
     /**
+     * Crear un almacén
+     * <p>
+     * Otro almacén del emisor, de la Matriz o de una sucursal (una bodega, la tienda, consignación). En un emisor de la API, enciende «Varios almacenes por sucursal» (Inventario avanzado) si estaba apagado; en una empresa se enciende en Inventario › Configurar inventario (si no, 400 inventory_refused).
+     * <p>
+     * POST /v1/warehouses
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/inventario/create-warehouse
+     */
+    public Warehouse create(CreateWarehouseParams params, RequestOptions options) {
+        return api.request("POST", "/v1/warehouses", params, null, true, Warehouse.class, options);
+    }
+
+    public Warehouse create(CreateWarehouseParams params) {
+        return create(params, null);
+    }
+
+    /**
      * Ver un almacén
      * <p>
      * Un almacén del emisor.
@@ -54,6 +73,27 @@ public final class WarehousesService {
 
     public Warehouse get(String id) {
         return get(id, null);
+    }
+
+    /**
+     * Actualizar un almacén
+     * <p>
+     * Cambia solo lo que manda: su nombre, clave, tipo, si es el de su sucursal, o lo archiva (vacío; su historial queda). Su emisor y su sucursal no cambian.
+     * <p>
+     * POST /v1/warehouses/{id}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/inventario/update-warehouse
+     */
+    public Warehouse update(String id, UpdateWarehouseParams params, RequestOptions options) {
+        return api.request("POST", "/v1/warehouses/" + ApiClient.encode(id), params, null, true, Warehouse.class, options);
+    }
+
+    public Warehouse update(String id, UpdateWarehouseParams params) {
+        return update(id, params, null);
+    }
+
+    public Warehouse update(String id) {
+        return update(id, null, null);
     }
 
     /**

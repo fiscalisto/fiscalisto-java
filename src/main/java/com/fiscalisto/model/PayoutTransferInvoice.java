@@ -22,7 +22,7 @@ public class PayoutTransferInvoice {
     private String uuid;
 
     /**
-     * Importe.
+     * Lo que se paga de la factura, en su moneda (currency).
      */
     @JsonProperty("amount")
     private BigDecimal amount;
@@ -32,6 +32,26 @@ public class PayoutTransferInvoice {
      */
     @JsonProperty("currency")
     private String currency;
+
+    /**
+     * Lo mismo en pesos: lo que sale por SPEI. Igual a amount en una factura en pesos.
+     */
+    @JsonProperty("amount_mxn")
+    private BigDecimal amountMxn;
+
+    /**
+     * En otra moneda, los pesos por 1 con que se convirtió (hasta 6 decimales); null en pesos.
+     */
+    @JsonProperty("exchange_rate")
+    private BigDecimal exchangeRate;
+
+    /**
+     * De dónde salió exchange_rate: official (el oficial del día: DOF o Banxico), invoice (el de la factura), agreed (acordado con el proveedor: agreed_exchange_rates) o manual. null en pesos.
+     * <p>
+     * Valores: official, invoice, agreed, manual.
+     */
+    @JsonProperty("exchange_rate_source")
+    private String exchangeRateSource;
 
     /**
      * true si es un pago sin factura (anticipo, depósito…).
@@ -58,7 +78,7 @@ public class PayoutTransferInvoice {
     }
 
     /**
-     * Importe.
+     * Lo que se paga de la factura, en su moneda (currency).
      */
     public BigDecimal getAmount() {
         return amount;
@@ -83,6 +103,54 @@ public class PayoutTransferInvoice {
 
     public PayoutTransferInvoice setCurrency(String currency) {
         this.currency = currency;
+        return this;
+    }
+
+    /**
+     * Lo mismo en pesos: lo que sale por SPEI. Igual a amount en una factura en pesos.
+     */
+    public BigDecimal getAmountMxn() {
+        return amountMxn;
+    }
+
+    public PayoutTransferInvoice setAmountMxn(BigDecimal amountMxn) {
+        this.amountMxn = amountMxn;
+        return this;
+    }
+
+    @JsonIgnore
+    public PayoutTransferInvoice setAmountMxn(double amountMxn) {
+        return setAmountMxn(BigDecimal.valueOf(amountMxn));
+    }
+
+    /**
+     * En otra moneda, los pesos por 1 con que se convirtió (hasta 6 decimales); null en pesos.
+     */
+    public BigDecimal getExchangeRate() {
+        return exchangeRate;
+    }
+
+    public PayoutTransferInvoice setExchangeRate(BigDecimal exchangeRate) {
+        this.exchangeRate = exchangeRate;
+        return this;
+    }
+
+    @JsonIgnore
+    public PayoutTransferInvoice setExchangeRate(double exchangeRate) {
+        return setExchangeRate(BigDecimal.valueOf(exchangeRate));
+    }
+
+    /**
+     * De dónde salió exchange_rate: official (el oficial del día: DOF o Banxico), invoice (el de la factura), agreed (acordado con el proveedor: agreed_exchange_rates) o manual. null en pesos.
+     * <p>
+     * Valores: official, invoice, agreed, manual.
+     */
+    public String getExchangeRateSource() {
+        return exchangeRateSource;
+    }
+
+    public PayoutTransferInvoice setExchangeRateSource(String exchangeRateSource) {
+        this.exchangeRateSource = exchangeRateSource;
         return this;
     }
 

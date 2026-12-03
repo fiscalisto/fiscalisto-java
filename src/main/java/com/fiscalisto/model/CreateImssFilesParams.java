@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * CreateImssFilesParams: los campos de «Archivos para IDSE o SUA».
@@ -41,6 +42,18 @@ public class CreateImssFilesParams {
      */
     @JsonProperty("guide")
     private String guide;
+
+    /**
+     * IDSE con varios registros patronales: mapa { registro_patronal: guia_5_digitos }. Tiene prioridad sobre la guía guardada y sobre guide.
+     */
+    @JsonProperty("guides")
+    private Map<String, String> guides;
+
+    /**
+     * Opcional cuando se omite movements: genera archivos solo para los movimientos pendientes de ese registro patronal.
+     */
+    @JsonProperty("employer_registration")
+    private String employerRegistration;
 
     /**
      * Emisor (iss_…). Si la llave tiene un solo emisor o la cuenta tiene uno solo, puede omitirse.
@@ -91,6 +104,30 @@ public class CreateImssFilesParams {
 
     public CreateImssFilesParams setGuide(String guide) {
         this.guide = guide;
+        return this;
+    }
+
+    /**
+     * IDSE con varios registros patronales: mapa { registro_patronal: guia_5_digitos }. Tiene prioridad sobre la guía guardada y sobre guide.
+     */
+    public Map<String, String> getGuides() {
+        return guides;
+    }
+
+    public CreateImssFilesParams setGuides(Map<String, String> guides) {
+        this.guides = guides;
+        return this;
+    }
+
+    /**
+     * Opcional cuando se omite movements: genera archivos solo para los movimientos pendientes de ese registro patronal.
+     */
+    public String getEmployerRegistration() {
+        return employerRegistration;
+    }
+
+    public CreateImssFilesParams setEmployerRegistration(String employerRegistration) {
+        this.employerRegistration = employerRegistration;
         return this;
     }
 }

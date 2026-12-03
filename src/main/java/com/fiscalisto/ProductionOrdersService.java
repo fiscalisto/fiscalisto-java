@@ -21,7 +21,7 @@ public final class ProductionOrdersService {
     /**
      * Crear una orden de producción
      * <p>
-     * Una orden en borrador (status draft) para producir quantity de un producto con receta: sus components salen de la receta (la hoja de costo de Compras › Costos y márgenes) con su merma y rendimiento, y sus other_costs se escalan a la cantidad. Nada se mueve hasta iniciarla. Enciende Producción en el inventario si estaba apagada. Un producto sin receta: 400 inventory_refused.
+     * Una orden en borrador (status draft) para producir quantity de un producto con receta: sus components salen de la receta (la hoja de costo de Compras › Costos y márgenes) con su merma y rendimiento, y sus other_costs se escalan a la cantidad. Nada se mueve hasta iniciarla. En un emisor de la API, enciende Producción en el inventario si estaba apagada; en una empresa se enciende en Inventario › Configurar inventario (si no, 400 inventory_refused). Un producto sin receta: 400 inventory_refused.
      * <p>
      * POST /v1/production_orders
      * <p>

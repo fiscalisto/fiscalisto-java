@@ -7,19 +7,29 @@ import com.fiscalisto.model.AttendanceCalendar;
 import com.fiscalisto.model.AttendanceCalendarChange;
 import com.fiscalisto.model.AttendanceMark;
 import com.fiscalisto.model.AttendanceOvertime;
+import com.fiscalisto.model.AttendancePerson;
 import com.fiscalisto.model.AttendanceReport;
 import com.fiscalisto.model.AttendanceRotation;
+import com.fiscalisto.model.AttendanceSettings;
 import com.fiscalisto.model.AttendanceShift;
+import com.fiscalisto.model.AttendanceSite;
+import com.fiscalisto.model.AttendanceSiteList;
 import com.fiscalisto.model.CreateAttendanceMarkParams;
 import com.fiscalisto.model.CreateAttendanceRotationParams;
 import com.fiscalisto.model.CreateAttendanceShiftParams;
+import com.fiscalisto.model.CreateAttendanceSiteParams;
 import com.fiscalisto.model.GetAttendanceCalendarParams;
 import com.fiscalisto.model.GetAttendanceParams;
+import com.fiscalisto.model.GetAttendanceSettingsParams;
 import com.fiscalisto.model.ListAttendanceRotationsParams;
 import com.fiscalisto.model.ListAttendanceShiftsParams;
+import com.fiscalisto.model.ListAttendanceSitesParams;
 import com.fiscalisto.model.SetAttendanceCalendarParams;
+import com.fiscalisto.model.UpdateAttendancePersonParams;
 import com.fiscalisto.model.UpdateAttendanceRotationParams;
+import com.fiscalisto.model.UpdateAttendanceSettingsParams;
 import com.fiscalisto.model.UpdateAttendanceShiftParams;
+import com.fiscalisto.model.UpdateAttendanceSiteParams;
 import com.fiscalisto.model.VoidAttendanceMarkParams;
 
 /**
@@ -242,6 +252,145 @@ public final class AttendanceService {
 
     public AttendanceRotation updateRotation(String id) {
         return updateRotation(id, null, null);
+    }
+
+    /**
+     * Ver las reglas de asistencia
+     * <p>
+     * Como Asistencia › Horario y reglas: la tolerancia, la jornada de la empresa, cómo llegan las horas extra a la nómina, los días festivos propios y cuánto se aceptan las marcas sin conexión.
+     * <p>
+     * GET /v1/attendance/settings
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/get-attendance-settings
+     */
+    public AttendanceSettings getSettings(GetAttendanceSettingsParams params, RequestOptions options) {
+        return api.request("GET", "/v1/attendance/settings", null, params, false, AttendanceSettings.class, options);
+    }
+
+    public AttendanceSettings getSettings(GetAttendanceSettingsParams params) {
+        return getSettings(params, null);
+    }
+
+    public AttendanceSettings getSettings() {
+        return getSettings(null, null);
+    }
+
+    /**
+     * Cambiar las reglas de asistencia
+     * <p>
+     * Cambia solo lo que manda. Son de toda la empresa: una llave limitada a algunos emisores no las cambia (issuer_not_allowed). Un horario que la ley no permite: 400 attendance_invalid.
+     * <p>
+     * POST /v1/attendance/settings
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/update-attendance-settings
+     */
+    public AttendanceSettings updateSettings(UpdateAttendanceSettingsParams params, RequestOptions options) {
+        return api.request("POST", "/v1/attendance/settings", params, null, true, AttendanceSettings.class, options);
+    }
+
+    public AttendanceSettings updateSettings(UpdateAttendanceSettingsParams params) {
+        return updateSettings(params, null);
+    }
+
+    public AttendanceSettings updateSettings() {
+        return updateSettings(null, null);
+    }
+
+    /**
+     * Listar lugares de asistencia
+     * <p>
+     * Los lugares donde se marca (una planta, una tienda), con su ubicación y radio, su checador y los archivados. Todos en una página.
+     * <p>
+     * GET /v1/attendance/sites
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/list-attendance-sites
+     */
+    public AttendanceSiteList listSites(ListAttendanceSitesParams params, RequestOptions options) {
+        return api.request("GET", "/v1/attendance/sites", null, params, false, AttendanceSiteList.class, options);
+    }
+
+    public AttendanceSiteList listSites(ListAttendanceSitesParams params) {
+        return listSites(params, null);
+    }
+
+    public AttendanceSiteList listSites() {
+        return listSites(null, null);
+    }
+
+    /**
+     * Crear un lugar de asistencia
+     * <p>
+     * Un lugar donde se marca: con latitude y longitude, las marcas por teléfono deben estar a menos de radius_m. Hasta 200.
+     * <p>
+     * POST /v1/attendance/sites
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/create-attendance-site
+     */
+    public AttendanceSite createSite(CreateAttendanceSiteParams params, RequestOptions options) {
+        return api.request("POST", "/v1/attendance/sites", params, null, true, AttendanceSite.class, options);
+    }
+
+    public AttendanceSite createSite(CreateAttendanceSiteParams params) {
+        return createSite(params, null);
+    }
+
+    /**
+     * Actualizar un lugar de asistencia
+     * <p>
+     * Cambia solo lo que manda; con archived: true lo archiva y su checador deja de funcionar.
+     * <p>
+     * POST /v1/attendance/sites/{id}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/update-attendance-site
+     */
+    public AttendanceSite updateSite(String id, UpdateAttendanceSiteParams params, RequestOptions options) {
+        return api.request("POST", "/v1/attendance/sites/" + ApiClient.encode(id), params, null, true, AttendanceSite.class, options);
+    }
+
+    public AttendanceSite updateSite(String id, UpdateAttendanceSiteParams params) {
+        return updateSite(id, params, null);
+    }
+
+    public AttendanceSite updateSite(String id) {
+        return updateSite(id, null, null);
+    }
+
+    /**
+     * Ver la asistencia de un empleado
+     * <p>
+     * Dónde marca un empleado (emp_…), su horario (el propio o el de la empresa), su rol de turnos y si puede marcar desde casa.
+     * <p>
+     * GET /v1/attendance/people/{id}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/get-attendance-person
+     */
+    public AttendancePerson getPerson(String id, RequestOptions options) {
+        return api.request("GET", "/v1/attendance/people/" + ApiClient.encode(id), null, null, false, AttendancePerson.class, options);
+    }
+
+    public AttendancePerson getPerson(String id) {
+        return getPerson(id, null);
+    }
+
+    /**
+     * Cambiar la asistencia de un empleado
+     * <p>
+     * Su lugar, su horario propio (null: el de la empresa), su rol de turnos (desde un día) o home office; lo que no mande queda igual.
+     * <p>
+     * POST /v1/attendance/people/{id}
+     * <p>
+     * Vea https://fiscalisto.com/docs/api/referencia/asistencia/update-attendance-person
+     */
+    public AttendancePerson updatePerson(String id, UpdateAttendancePersonParams params, RequestOptions options) {
+        return api.request("POST", "/v1/attendance/people/" + ApiClient.encode(id), params, null, true, AttendancePerson.class, options);
+    }
+
+    public AttendancePerson updatePerson(String id, UpdateAttendancePersonParams params) {
+        return updatePerson(id, params, null);
+    }
+
+    public AttendancePerson updatePerson(String id) {
+        return updatePerson(id, null, null);
     }
 
     /**
