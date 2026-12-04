@@ -31,13 +31,13 @@ public class CreateSalesOrderParams {
     private String quote;
 
     /**
-     * Un cliente de su catálogo (cus_…) o uno con sus datos fiscales (como en POST /v1/invoices: se agrega a sus clientes).
+     * Un cliente de su catálogo (cus_…) o uno con sus datos fiscales (como en POST /v1/invoices: se agrega a sus clientes). Obligatorio salvo con quote.
      */
     @JsonProperty("customer")
     private StringOr<CreateSalesOrderParamsCustomer> customer;
 
     /**
-     * Los conceptos, como en POST /v1/invoices (hasta 200).
+     * Los conceptos, como en POST /v1/invoices (hasta 200). Obligatorios salvo con quote.
      */
     @JsonProperty("items")
     private List<CreateSalesOrderParamsItem> items;
@@ -173,7 +173,7 @@ public class CreateSalesOrderParams {
     }
 
     /**
-     * Un cliente de su catálogo (cus_…) o uno con sus datos fiscales (como en POST /v1/invoices: se agrega a sus clientes).
+     * Un cliente de su catálogo (cus_…) o uno con sus datos fiscales (como en POST /v1/invoices: se agrega a sus clientes). Obligatorio salvo con quote.
      */
     public StringOr<CreateSalesOrderParamsCustomer> getCustomer() {
         return customer;
@@ -196,7 +196,7 @@ public class CreateSalesOrderParams {
     }
 
     /**
-     * Los conceptos, como en POST /v1/invoices (hasta 200).
+     * Los conceptos, como en POST /v1/invoices (hasta 200). Obligatorios salvo con quote.
      */
     public List<CreateSalesOrderParamsItem> getItems() {
         return items;

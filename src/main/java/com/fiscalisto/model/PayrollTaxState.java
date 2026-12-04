@@ -95,6 +95,18 @@ public class PayrollTaxState {
     private List<PayrollTaxStateOption> options;
 
     /**
+     * Las condiciones o reglas de las opciones de tasa del estado, o null.
+     */
+    @JsonProperty("option_note")
+    private String optionNote;
+
+    /**
+     * Por qué la tasa aplicada difiere de la opción elegida (tope de trabajadores, nómina o año), o null.
+     */
+    @JsonProperty("rate_note")
+    private String rateNote;
+
+    /**
      * El artículo que lo cobra.
      */
     @JsonProperty("law")
@@ -293,6 +305,30 @@ public class PayrollTaxState {
 
     public PayrollTaxState setOptions(List<PayrollTaxStateOption> options) {
         this.options = options;
+        return this;
+    }
+
+    /**
+     * Las condiciones o reglas de las opciones de tasa del estado, o null.
+     */
+    public String getOptionNote() {
+        return optionNote;
+    }
+
+    public PayrollTaxState setOptionNote(String optionNote) {
+        this.optionNote = optionNote;
+        return this;
+    }
+
+    /**
+     * Por qué la tasa aplicada difiere de la opción elegida (tope de trabajadores, nómina o año), o null.
+     */
+    public String getRateNote() {
+        return rateNote;
+    }
+
+    public PayrollTaxState setRateNote(String rateNote) {
+        this.rateNote = rateNote;
         return this;
     }
 

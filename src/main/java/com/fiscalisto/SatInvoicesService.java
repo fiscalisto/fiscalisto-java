@@ -113,7 +113,7 @@ public final class SatInvoicesService {
     /**
      * Quitar la marca de pagada
      * <p>
-     * Deshace mark_paid (o lo que marcó una regla de Pagos sin complemento): una PPD vuelve a Por pagar y una PUE pierde su origen del dinero. Una regla ya no la vuelve a marcar.
+     * Deshace mark_paid (o lo que marcó una regla de Pagos de facturas recibidas): una PPD vuelve a Por pagar y una PUE pierde su origen del dinero. Una regla ya no la vuelve a marcar.
      * <p>
      * POST /v1/sat_invoices/{id}/mark_unpaid
      * <p>

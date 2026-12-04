@@ -77,7 +77,7 @@ public class PreviewExtraordinaryPayrollReceiptParams {
     private String exitReason;
 
     /**
-     * finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50), cuando el patrón no lo reinstala.
+     * finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50 fr. II), cuando el patrón no lo reinstala; si el tipo de contrato del empleado es por obra o tiempo determinado (02, 03), la indemnización de la fr. I (la mitad del tiempo servido si fue menos de un año; 6 meses más 20 días por año siguiente).
      */
     @JsonProperty("twenty_days_per_year")
     private Boolean twentyDaysPerYear;
@@ -236,7 +236,7 @@ public class PreviewExtraordinaryPayrollReceiptParams {
     }
 
     /**
-     * finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50), cuando el patrón no lo reinstala.
+     * finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50 fr. II), cuando el patrón no lo reinstala; si el tipo de contrato del empleado es por obra o tiempo determinado (02, 03), la indemnización de la fr. I (la mitad del tiempo servido si fue menos de un año; 6 meses más 20 días por año siguiente).
      */
     public Boolean getTwentyDaysPerYear() {
         return twentyDaysPerYear;

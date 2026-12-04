@@ -14,7 +14,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class TaxDeadlinesDeadline {
     /**
-     * mensual, diot, balanza, anual, nomina_anual…
+     * mensual, diot, balanza, anual, informativa, partes_relacionadas, constancias_retenciones…
      */
     @JsonProperty("obligation")
     private String obligation;
@@ -100,7 +100,7 @@ public class TaxDeadlinesDeadline {
     private TaxDeadlinesDeadlineSatRecord satRecord;
 
     /**
-     * mensual, diot, balanza, anual, nomina_anual…
+     * mensual, diot, balanza, anual, informativa, partes_relacionadas, constancias_retenciones…
      */
     public String getObligation() {
         return obligation;

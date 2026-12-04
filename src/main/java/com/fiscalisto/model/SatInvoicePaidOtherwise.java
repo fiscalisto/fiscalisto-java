@@ -39,7 +39,7 @@ public class SatInvoicePaidOtherwise {
     private String moneySource;
 
     /**
-     * true cuando la marcó una regla de Ajustes › Pagos sin complemento.
+     * true cuando la marcó una regla de Ajustes › Pagos de facturas recibidas.
      */
     @JsonProperty("by_rule")
     private Boolean byRule;
@@ -95,7 +95,7 @@ public class SatInvoicePaidOtherwise {
     }
 
     /**
-     * true cuando la marcó una regla de Ajustes › Pagos sin complemento.
+     * true cuando la marcó una regla de Ajustes › Pagos de facturas recibidas.
      */
     public Boolean getByRule() {
         return byRule;

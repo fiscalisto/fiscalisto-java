@@ -42,6 +42,12 @@ public class PayrollTax {
     private String month;
 
     /**
+     * Los empleados distintos pagados en el mes en todos los estados; es el número que mide el tamaño de la empresa.
+     */
+    @JsonProperty("employees")
+    private Long employees;
+
+    /**
      * Lo que paga en todos los estados.
      */
     @JsonProperty("total")
@@ -122,6 +128,23 @@ public class PayrollTax {
     public PayrollTax setMonth(String month) {
         this.month = month;
         return this;
+    }
+
+    /**
+     * Los empleados distintos pagados en el mes en todos los estados; es el número que mide el tamaño de la empresa.
+     */
+    public Long getEmployees() {
+        return employees;
+    }
+
+    public PayrollTax setEmployees(Long employees) {
+        this.employees = employees;
+        return this;
+    }
+
+    @JsonIgnore
+    public PayrollTax setEmployees(long employees) {
+        return setEmployees(Long.valueOf(employees));
     }
 
     /**
